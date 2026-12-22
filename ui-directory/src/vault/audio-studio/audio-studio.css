@@ -1,0 +1,541 @@
+/* ==========================================================================
+   004 — Soft Signal Dark Audio Studio Bento (9 Frosted Obsidian DAW Widgets)
+   ========================================================================== */
+
+.audio-stage {
+  width: min(940px, 100%);
+  border-radius: 36px;
+  padding: 26px;
+  background: radial-gradient(circle at 20% 0%, #151424 0%, #0d0d14 55%, #08080c 100%);
+  box-shadow: 0 34px 72px -24px rgba(0, 0, 0, 0.72);
+}
+
+.audio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.audio-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  color: #f3f4f8;
+  background: linear-gradient(165deg, #212128 0%, #17171d 55%, #121217 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 20px 36px -18px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.audio-card--1col {
+  aspect-ratio: 410 / 390;
+  border-radius: 9.8cqw;
+  padding: 7.4cqw 7.6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.audio-card--2col {
+  aspect-ratio: 845 / 390;
+  border-radius: 4.8cqw;
+  padding: 3.6cqw 4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.audio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.audio-title {
+  font-size: 4.7cqw;
+  font-weight: 500;
+  color: #e5e7ef;
+  letter-spacing: -0.01em;
+}
+
+.audio-card--2col .audio-title {
+  font-size: 2.3cqw;
+}
+
+.audio-tag {
+  font-family: var(--font-mono);
+  font-size: 4.3cqw;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.audio-card--2col .audio-tag {
+  font-size: 2.15cqw;
+}
+
+.audio-tag--coral {
+  color: #ff8569;
+}
+
+.audio-tag--lavender {
+  color: #a991ff;
+}
+
+.audio-tag--muted {
+  color: #7c7e8c;
+}
+
+/* 1. Vinyl Player (2-col) */
+.vinyl-card__body {
+  display: grid;
+  grid-template-columns: 38.5cqw 1fr;
+  gap: 4.4cqw;
+  align-items: center;
+  height: 100%;
+}
+
+.vinyl-disc-svg {
+  width: 38.5cqw;
+  height: 38.5cqw;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+}
+
+.vinyl-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 88%;
+}
+
+.vinyl-meta__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.vinyl-eyebrow {
+  font-size: 2.25cqw;
+  color: #9e9fac;
+}
+
+.vinyl-heart {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #ff7e66;
+  font-size: 3.8cqw;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.vinyl-heart:hover {
+  transform: scale(1.14);
+}
+
+.vinyl-track {
+  font-size: 5.7cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1.05;
+  margin-top: 1cqw;
+}
+
+.vinyl-sub {
+  font-size: 2.35cqw;
+  color: #8f909e;
+  margin-top: 1cqw;
+}
+
+.vinyl-scrubber {
+  position: relative;
+  width: 100%;
+  height: 0.9cqw;
+  border-radius: 999px;
+  background: #30303a;
+  margin: 2.2cqw 0 1.4cqw;
+}
+
+.vinyl-scrubber__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8264 0%, #f59a8c 65%, #ffffff 100%);
+}
+
+.vinyl-scrubber__thumb {
+  position: absolute;
+  top: 50%;
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.vinyl-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5.5cqw;
+}
+
+.vinyl-skip-btn {
+  border: none;
+  background: transparent;
+  color: #e6e7ee;
+  font-size: 3.1cqw;
+  padding: 0;
+}
+
+.vinyl-play-btn {
+  width: 7.4cqw;
+  height: 7.4cqw;
+  border-radius: 50%;
+  border: none;
+  background: #f4f5f8;
+  color: #141418;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.9cqw;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* 2. Spectrum (1-col) */
+.spectrum-svg {
+  width: 100%;
+  height: 54cqw;
+  display: block;
+}
+
+.spectrum-axis {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 3.7cqw;
+  color: #7c7e8c;
+}
+
+/* 3. Tempo Dial (1-col) */
+.tempo-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+}
+
+.tempo-dial-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: 64cqw;
+  height: 64cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tempo-dial-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tempo-caption {
+  font-size: 4.1cqw;
+  color: #8f91a0;
+}
+
+/* 4. Drum Pads (1-col) */
+.drumpads-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.6cqw;
+  margin-top: 4cqw;
+}
+
+.drumpad-btn {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 3.6cqw;
+  background: linear-gradient(180deg, #3c3d46 0%, #2b2c34 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 5px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 110ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.drumpad-btn::after {
+  content: '';
+  position: absolute;
+  top: 2.2cqw;
+  left: 2.2cqw;
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.drumpad-btn.is-coral {
+  background: linear-gradient(155deg, #ffa087 0%, #ff755c 100%);
+  border-color: rgba(255, 200, 185, 0.65);
+  box-shadow: 0 0 22px rgba(255, 118, 92, 0.62), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+  transform: scale(0.96);
+}
+
+.drumpad-btn.is-lavender {
+  background: linear-gradient(155deg, #d1beff 0%, #a486ff 100%);
+  border-color: rgba(226, 212, 255, 0.65);
+  box-shadow: 0 0 22px rgba(164, 134, 255, 0.62), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+  transform: scale(0.96);
+}
+
+/* 5. Mixer (1-col) */
+.mixer-channels {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3.4cqw;
+  margin-top: 4cqw;
+  align-items: stretch;
+}
+
+.mixer-ch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.6cqw;
+}
+
+.mixer-slot {
+  position: relative;
+  flex: 1;
+  width: 4.2cqw;
+  border-radius: 999px;
+  background: #0b0b0f;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+}
+
+.mixer-fill {
+  position: absolute;
+  left: 0.7cqw;
+  right: 0.7cqw;
+  bottom: 0.7cqw;
+  border-radius: 999px;
+}
+
+.mixer-cap {
+  position: absolute;
+  left: 50%;
+  width: 11.4cqw;
+  height: 7.2cqw;
+  border-radius: 2.2cqw;
+  transform: translate(-50%, 50%);
+  background: linear-gradient(180deg, #f6f7fb 0%, #c6c8d3 100%);
+  box-shadow:
+    0 5px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.mixer-cap::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 50%;
+  height: 0.75cqw;
+  background: #17171d;
+  border-radius: 999px;
+  transform: translateY(-50%);
+}
+
+.mixer-ch-label {
+  font-family: var(--font-mono);
+  font-size: 3.9cqw;
+  color: #8f91a0;
+}
+
+/* 6. Stereo Field (1-col) */
+.stereo-svg {
+  width: 68cqw;
+  height: 62cqw;
+  margin: 0 auto;
+  display: block;
+}
+
+.stereo-caption {
+  text-align: center;
+  font-size: 4.4cqw;
+  color: #c2c4d0;
+}
+
+/* 7. Loop Editor (2-col) */
+.loop-svg {
+  width: 100%;
+  height: 27cqw;
+  display: block;
+}
+
+.loop-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 2.1cqw;
+  color: #7c7e8c;
+  font-variant-numeric: tabular-nums;
+}
+
+.loop-footer__now {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 2.35cqw;
+}
+
+/* 8. Keyboard (2-col) */
+.piano-wrap {
+  position: relative;
+  flex: 1;
+  margin-top: 2.6cqw;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.75cqw;
+}
+
+.piano-white {
+  position: relative;
+  height: 100%;
+  border: none;
+  border-radius: 0.6cqw 0.6cqw 1.6cqw 1.6cqw;
+  background: linear-gradient(180deg, #dcdee6 0%, #f5f6fa 18%, #eef0f6 88%, #c6c9d4 100%);
+  box-shadow: inset 0 -0.9cqw 0 rgba(0, 0, 0, 0.14);
+  transition: background 120ms ease, transform 90ms ease, box-shadow 120ms ease;
+}
+
+.piano-white.is-coral {
+  background: linear-gradient(180deg, #ff9d82 0%, #ff7f63 100%);
+  box-shadow: 0 0 18px rgba(255, 127, 99, 0.55), inset 0 -0.5cqw 0 rgba(160, 48, 28, 0.25);
+  transform: translateY(2px);
+}
+
+.piano-white.is-pink {
+  background: linear-gradient(180deg, #ffaec8 0%, #ff82ac 100%);
+  box-shadow: 0 0 18px rgba(255, 130, 172, 0.55), inset 0 -0.5cqw 0 rgba(156, 40, 86, 0.25);
+  transform: translateY(2px);
+}
+
+.piano-white.is-lavender {
+  background: linear-gradient(180deg, #c6b0ff 0%, #a182ff 100%);
+  box-shadow: 0 0 18px rgba(161, 130, 255, 0.55), inset 0 -0.5cqw 0 rgba(68, 42, 160, 0.28);
+  transform: translateY(2px);
+}
+
+.piano-black {
+  position: absolute;
+  top: 0;
+  width: 6.1%;
+  height: 60%;
+  border: none;
+  border-radius: 0 0 1.2cqw 1.2cqw;
+  background: linear-gradient(180deg, #2b2c35 0%, #101016 86%, #050508 100%);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.65), inset 0 -4px 4px rgba(255, 255, 255, 0.08);
+  z-index: 3;
+}
+
+/* 9. Output (1-col) */
+.output-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 3.4cqw;
+  margin: 2cqw 0;
+}
+
+.output-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 3.6cqw;
+}
+
+.output-meter-ch {
+  font-family: var(--font-mono);
+  font-size: 4.3cqw;
+  color: #8f91a0;
+  width: 4cqw;
+}
+
+.output-meter-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 1.2cqw;
+  height: 7.4cqw;
+}
+
+.output-led {
+  border-radius: 1.1cqw;
+  background: #272831;
+}
+
+.output-slider-track {
+  position: relative;
+  width: 100%;
+  height: 20cqw;
+  border-radius: 999px;
+  background: #0d0d12;
+  padding: 1.4cqw;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+}
+
+.output-slider-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8769 0%, #f38ab8 55%, #a78aff 100%);
+  box-shadow: 0 0 22px rgba(202, 134, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.4cqw 0 4.6cqw;
+}
+
+.output-speaker {
+  color: #16161c;
+  width: 7.5cqw;
+  height: 7.5cqw;
+  flex-shrink: 0;
+}
+
+.output-thumb {
+  width: 14.5cqw;
+  height: 14.5cqw;
+  border-radius: 50%;
+  background: #f6f7fb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.output-thumb::after {
+  content: '';
+  width: 1cqw;
+  height: 5.5cqw;
+  border-radius: 999px;
+  background: #17171d;
+}
+
+@media (max-width: 780px) {
+  .audio-grid {
+    grid-template-columns: 1fr;
+  }
+}

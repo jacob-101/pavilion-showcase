@@ -1,0 +1,812 @@
+/* ==========================================================================
+   Flight Bento UI — Shared Widget Base & Per-Component Styles
+   All widgets scale proportionally via container queries (cqw) while
+   maintaining exact 410:390 (1-col) and 845:390 (2-col) reference ratios.
+   ========================================================================== */
+
+.ui-card-frame {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.ui-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  font-family: var(--font-sans);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-card--1col {
+  aspect-ratio: 410 / 390;
+  border-radius: 10.8cqw;
+}
+
+.ui-card--2col {
+  aspect-ratio: 845 / 390;
+  border-radius: 5.25cqw;
+}
+
+.ui-mono-label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+/* ==========================================================================
+   1. FlightTrackerCard (2-col, Royal Blue + Dotted East Asia Globe)
+   ========================================================================== */
+
+.flight-card {
+  background: linear-gradient(150deg, #3c7bfa 0%, #1d58ec 52%, #1141d6 100%);
+  box-shadow: var(--shadow-card-blue);
+  color: #ffffff;
+}
+
+.flight-card__inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 4.5cqw 5.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flight-card__header {
+  font-size: 2.35cqw;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.13em;
+}
+
+.flight-card__route {
+  display: flex;
+  align-items: center;
+  gap: 4.4cqw;
+  margin-top: -1cqw;
+}
+
+.flight-card__codes {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.96;
+}
+
+.flight-card__code {
+  font-size: 9.7cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.flight-card__arrow {
+  width: 5cqw;
+  height: 5cqw;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 2.2cqw;
+}
+
+.flight-card__eta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8cqw;
+  align-self: flex-start;
+  padding: 1.65cqw 3.4cqw 1.65cqw 2.4cqw;
+  border-radius: 999px;
+  background: rgba(9, 38, 128, 0.44);
+  border: 1px solid rgba(164, 200, 255, 0.34);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+.flight-card__eta-dot {
+  width: 1.95cqw;
+  height: 1.95cqw;
+  border-radius: 50%;
+  background: #ffca28;
+  box-shadow: 0 0 10px rgba(255, 202, 40, 0.75);
+}
+
+.flight-card__eta-text {
+  font-size: 2.6cqw;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.flight-card__globe-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flight-card__globe-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   2. WorldClockCard (1-col, Crisp White Analog + Digital Tokyo Clock)
+   ========================================================================== */
+
+.clock-card {
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8.6cqw 8.8cqw 8.2cqw;
+}
+
+.clock-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clock-card__city {
+  font-size: 4.8cqw;
+  color: #6b7485;
+}
+
+.clock-card__offset {
+  font-size: 4.8cqw;
+  color: #1f55e8;
+}
+
+.clock-card__dial-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5cqw 0;
+}
+
+.clock-card__svg {
+  width: 64cqw;
+  height: 64cqw;
+  display: block;
+}
+
+.clock-card__digital {
+  text-align: center;
+  font-size: 7.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0e1627;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   3. SeatSelectorCard (1-col, Warm Golden Yellow Tactile Cabin Grid)
+   ========================================================================== */
+
+.seat-card {
+  background: linear-gradient(165deg, #fdd03e 0%, #f9c72f 58%, #f2be26 100%);
+  box-shadow: var(--shadow-card-gold);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8cqw 8cqw 7.4cqw;
+}
+
+.seat-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.seat-card__label {
+  font-size: 4.7cqw;
+  color: #1b2230;
+}
+
+.seat-card__code {
+  font-size: 10.2cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.seat-card__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 11.5cqw repeat(3, 1fr);
+  column-gap: 2.6cqw;
+  row-gap: 3.9cqw;
+  align-items: center;
+  margin-top: 1cqw;
+}
+
+.seat-card__row-num {
+  text-align: center;
+  font-size: 4.5cqw;
+  font-weight: 700;
+  color: #1b2230;
+  font-variant-numeric: tabular-nums;
+}
+
+.seat-card__col-label {
+  text-align: center;
+  font-size: 4.6cqw;
+  font-weight: 700;
+  color: #1b2230;
+  margin-top: 1.5cqw;
+}
+
+.seat-btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  border: none;
+  border-radius: 2.7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 170ms ease, background 170ms ease;
+}
+
+/* Available tactile cushion keycap */
+.seat-btn--available {
+  background: linear-gradient(180deg, #fff6d1 0%, #fde68a 52%, #f8d45c 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.85),
+    0 3.5px 0 0 #b68a19,
+    0 5px 8px rgba(138, 100, 7, 0.16);
+}
+
+.seat-btn--available:hover {
+  transform: translateY(-1.5px);
+  background: linear-gradient(180deg, #fffbef 0%, #fef0ad 55%, #fad96a 100%);
+}
+
+.seat-btn--available:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    0 1.5px 0 0 #b68a19;
+}
+
+/* Occupied matte ochre seat */
+.seat-btn--occupied {
+  background: linear-gradient(180deg, #c99c26 0%, #be911d 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 238, 175, 0.14),
+    0 3.5px 0 0 #9b7312;
+  cursor: not-allowed;
+}
+
+/* Selected glossy obsidian seat */
+.seat-btn--selected {
+  background: linear-gradient(165deg, #27344b 0%, #0e172a 55%, #070d19 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.25),
+    0 3.5px 0 0 #050811,
+    0 6px 12px rgba(9, 15, 31, 0.34);
+  transform: translateY(-1px);
+}
+
+.seat-btn__check {
+  width: 58%;
+  height: 58%;
+  color: #ffffff;
+  animation: seatCheckPop 240ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+@keyframes seatCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   4. AltitudeCard (1-col, Dark Telemetry Chart + Pulsing Golden Marker)
+   ========================================================================== */
+
+.altitude-card {
+  background: linear-gradient(180deg, #1b2433 0%, #101826 100%);
+  box-shadow: var(--shadow-card-dark);
+  color: #ffffff;
+}
+
+.altitude-card__top {
+  position: relative;
+  z-index: 2;
+  padding: 8.6cqw 8.8cqw 0;
+}
+
+.altitude-card__label {
+  font-size: 4.8cqw;
+  color: #9ba8bd;
+}
+
+.altitude-card__readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 3.4cqw;
+}
+
+.altitude-card__value {
+  font-size: 16cqw;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.altitude-card__unit {
+  font-size: 6.4cqw;
+  font-weight: 700;
+  color: #a6b2c6;
+}
+
+.altitude-card__chart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   5. BaggageCard (1-col, Crisp White Animated Suitcase + Moving Belt)
+   ========================================================================== */
+
+.baggage-card {
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.baggage-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8.8cqw 8.8cqw 0;
+  position: relative;
+  z-index: 2;
+}
+
+.baggage-card__label {
+  font-size: 4.8cqw;
+  color: #6b7485;
+}
+
+.baggage-card__count {
+  font-size: 4.8cqw;
+  color: #1f55e8;
+  letter-spacing: 0.08em;
+}
+
+.baggage-card__stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.baggage-card__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.baggage-card__footer {
+  text-align: center;
+  font-size: 6.8cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0e1627;
+  padding: 3.4cqw 0 6.2cqw;
+}
+
+/* ==========================================================================
+   6. HeadingCompassCard (1-col, Royal Blue Compass Dial + Faceted Needle)
+   ========================================================================== */
+
+.heading-card {
+  background: linear-gradient(170deg, #3e7dfc 0%, #1d55ea 52%, #113fd4 100%);
+  box-shadow: var(--shadow-card-blue);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 8.6cqw 8.6cqw 6.4cqw;
+}
+
+.heading-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.heading-card__label {
+  font-size: 4.7cqw;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.heading-card__degrees {
+  font-size: 8.6cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  color: #ffffff;
+}
+
+.heading-card__dial-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1cqw;
+}
+
+.heading-card__svg {
+  width: 78cqw;
+  height: 78cqw;
+  display: block;
+}
+
+/* ==========================================================================
+   7. AirportExpressCard (2-col, Stylized Haneda → Shinagawa Vector Map)
+   ========================================================================== */
+
+.map-card {
+  background: #e3e8f0;
+  box-shadow: var(--shadow-card-light);
+}
+
+.map-card__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-card__pill {
+  position: absolute;
+  top: 4.4cqw;
+  left: 3.8cqw;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.55cqw;
+  padding: 1.85cqw 3.4cqw 1.85cqw 2.4cqw;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.16);
+}
+
+.map-card__pill-dot {
+  width: 2.15cqw;
+  height: 2.15cqw;
+  border-radius: 50%;
+  background: #1d55eb;
+}
+
+.map-card__pill-text {
+  font-size: 2.85cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0e1627;
+}
+
+.map-card__eta {
+  position: absolute;
+  right: 3.6cqw;
+  bottom: 4cqw;
+  z-index: 3;
+  min-width: 21cqw;
+  text-align: center;
+  padding: 2.1cqw 3.8cqw;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1d2638 0%, #0e1626 100%);
+  color: #ffffff;
+  font-size: 3cqw;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 12px 22px -8px rgba(9, 15, 31, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   8. BoardingPassCard (2-col, Die-Cut Notched Ticket + Barcode Scanner)
+   ========================================================================== */
+
+.boarding-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 845 / 390;
+  filter:
+    drop-shadow(0 20px 26px rgba(15, 23, 42, 0.11))
+    drop-shadow(0 5px 10px rgba(15, 23, 42, 0.06));
+  user-select: none;
+}
+
+.boarding-shell__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.boarding-card__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 68.4% 31.6%;
+}
+
+.boarding-card__main {
+  padding: 4.6cqw 4.8cqw 5cqw 5.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.boarding-card__eyebrow {
+  font-size: 2.35cqw;
+  color: #151d2c;
+}
+
+.boarding-card__route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.2cqw;
+  margin-top: -0.6cqw;
+}
+
+.boarding-card__airport {
+  font-size: 8.6cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0e1627;
+  line-height: 1;
+}
+
+.boarding-card__flight-track {
+  position: relative;
+  flex: 1;
+  height: 4.5cqw;
+  display: flex;
+  align-items: center;
+}
+
+.boarding-card__flight-dots {
+  width: 100%;
+  border-top: 0.42cqw dotted #2358ee;
+  opacity: 0.85;
+}
+
+.boarding-card__mini-plane {
+  position: absolute;
+  top: 50%;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  color: #1c55ee;
+  transform: translate(-50%, -50%);
+  will-change: left, transform, opacity;
+}
+
+.boarding-card__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2cqw;
+}
+
+.boarding-card__meta-label {
+  font-size: 2.2cqw;
+  color: #6b7485;
+  margin-bottom: 1.4cqw;
+}
+
+.boarding-card__meta-value {
+  font-size: 6.2cqw;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0e1627;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.boarding-card__seat-val {
+  display: inline-block;
+  animation: seatValueFlip 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes seatValueFlip {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.boarding-card__stub {
+  padding: 3.4cqw 4.8cqw 3.8cqw 4.2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.boarding-card__stub-plane {
+  align-self: flex-end;
+  width: 5.5cqw;
+  height: 5.5cqw;
+  color: #1d55eb;
+  margin-right: -0.4cqw;
+}
+
+.boarding-card__barcode-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  margin: 1.4cqw 0 1.8cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boarding-card__barcode-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.boarding-card__laser {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  height: 0.65cqw;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.15) 0%, #2563eb 15%, #60a5fa 50%, #2563eb 85%, rgba(37, 99, 235, 0.15) 100%);
+  box-shadow:
+    0 0 10px 3px rgba(37, 99, 235, 0.72),
+    0 0 22px 5px rgba(59, 130, 246, 0.45);
+  pointer-events: none;
+  will-change: top;
+}
+
+.boarding-card__flight-num {
+  font-size: 2.3cqw;
+  color: #0e1627;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================================================
+   9. RoamingEsimCard (1-col, Obsidian Dark + 5G Signal Pulse + Toggle)
+   ========================================================================== */
+
+.roaming-card {
+  background: linear-gradient(175deg, #1b2332 0%, #111927 65%, #0c1320 100%);
+  box-shadow: var(--shadow-card-dark);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8.6cqw 8.4cqw 7.6cqw;
+}
+
+.roaming-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.roaming-card__label {
+  font-size: 4.8cqw;
+  color: #9ba8bd;
+}
+
+.roaming-card__badge {
+  font-size: 4.9cqw;
+  color: #ffca28;
+  transition: opacity 260ms ease, color 260ms ease;
+}
+
+.roaming-card__badge--off {
+  opacity: 0.72;
+}
+
+.roaming-card__signal-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2cqw 0;
+}
+
+.roaming-card__svg {
+  width: 65cqw;
+  height: 49cqw;
+  overflow: visible;
+  display: block;
+}
+
+.roaming-card__capsule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3.4cqw 3.8cqw 3.4cqw 6.8cqw;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #273142 0%, #1c2433 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+.roaming-card__esim-label {
+  font-size: 5.5cqw;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+}
+
+.roaming-toggle {
+  position: relative;
+  width: 26.5cqw;
+  height: 14.5cqw;
+  border: none;
+  border-radius: 999px;
+  padding: 0;
+  background: linear-gradient(180deg, #6b7688 0%, #525d70 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.25),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+  transition: background 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+}
+
+.roaming-toggle.is-on {
+  background: linear-gradient(180deg, #ffe270 0%, #ffca28 52%, #f0b111 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 3px rgba(176, 118, 0, 0.28),
+    0 0 14px rgba(255, 202, 40, 0.28);
+}
+
+.roaming-toggle__knob {
+  position: absolute;
+  top: 1.75cqw;
+  left: 1.9cqw;
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #243046 0%, #101827 72%, #090e19 100%);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roaming-toggle.is-on .roaming-toggle__knob {
+  transform: translateX(11.6cqw);
+}

@@ -1,0 +1,543 @@
+/* ==========================================================================
+   005 — Daily Life Bento (12 Square White & Charcoal + Vermilion Widgets)
+   ========================================================================== */
+
+.dl-stage {
+  width: min(920px, 100%);
+  border-radius: 36px;
+  padding: 26px;
+  background: linear-gradient(160deg, #f3f3f1 0%, #eaece6 100%);
+  box-shadow: 0 28px 60px -24px rgba(15, 23, 42, 0.14);
+}
+
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dl-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 11.5cqw;
+  padding: 8.2cqw;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dl-card--dark {
+  background: linear-gradient(175deg, #1b1b1c 0%, #101011 100%);
+  color: #ffffff;
+  box-shadow:
+    0 22px 36px -18px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dl-card--light {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f8f7 100%);
+  color: #141416;
+  box-shadow:
+    0 20px 36px -18px rgba(15, 23, 42, 0.13),
+    0 4px 10px -4px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.dl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2cqw;
+  font-size: 4.5cqw;
+  font-weight: 500;
+  color: #7c7e83;
+}
+
+.dl-card--dark .dl-eyebrow {
+  color: #93959b;
+}
+
+.dl-dot-orange {
+  width: 2.5cqw;
+  height: 2.5cqw;
+  border-radius: 50%;
+  background: #ff561f;
+}
+
+.dl-meta-right {
+  font-size: 4.3cqw;
+  font-weight: 600;
+  color: #7c7e83;
+}
+
+.dl-meta-right--orange {
+  color: #ff561f;
+}
+
+/* 1. Alarm */
+.dl-alarm-time {
+  font-size: 18cqw;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.dl-alarm-sub {
+  font-size: 4.6cqw;
+  color: #93959b;
+  margin-top: 2cqw;
+}
+
+.dl-slide-track {
+  position: relative;
+  height: 19cqw;
+  border-radius: 999px;
+  border: none;
+  padding: 1.8cqw;
+  background: linear-gradient(90deg, #3b2218 0%, #241914 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  width: 100%;
+  color: #ffffff;
+}
+
+.dl-slide-pill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff7e4f 0%, #ff521a 100%);
+  box-shadow: 0 0 24px rgba(255, 86, 31, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6.2cqw;
+  font-weight: 700;
+  color: #ffffff;
+  transition: width 360ms cubic-bezier(0.22, 1.2, 0.36, 1), transform 360ms cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.dl-slide-label {
+  position: absolute;
+  right: 7cqw;
+  font-size: 4.4cqw;
+  font-weight: 500;
+  color: #b4a39c;
+}
+
+/* 2. Weather */
+.dl-weather-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  margin-top: 2cqw;
+  margin-bottom: auto;
+}
+
+.dl-weather-temp {
+  font-size: 17cqw;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.dl-weather-hl {
+  font-size: 4.4cqw;
+  color: #7c7e83;
+}
+
+.dl-weather-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dl-weather-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.2cqw;
+  color: #7c7e83;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Pour over */
+.dl-pourover-svg {
+  width: 72cqw;
+  height: 54cqw;
+  margin: 0 auto;
+  display: block;
+}
+
+.dl-pourover-foot {
+  text-align: center;
+  font-size: 5.2cqw;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. To work */
+.dl-line-title {
+  font-size: 12cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.dl-towork-svg {
+  width: 118%;
+  margin-left: -9%;
+  height: 36cqw;
+  display: block;
+}
+
+.dl-towork-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.6cqw;
+}
+
+/* 5. Now playing */
+.dl-eq-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1cqw;
+  height: 7cqw;
+}
+
+.dl-eq-mini span {
+  width: 1.2cqw;
+  border-radius: 999px;
+  background: #ff561f;
+}
+
+.dl-np-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dl-np-btn {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 6cqw;
+  padding: 0;
+}
+
+.dl-np-title {
+  text-align: center;
+  font-size: 5.8cqw;
+  font-weight: 600;
+}
+
+/* 6. Steps */
+.dl-steps-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.dl-steps-val {
+  font-size: 16cqw;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.dl-steps-bars {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  align-items: end;
+  gap: 1.6cqw;
+  height: 38cqw;
+}
+
+.dl-step-bar {
+  border-radius: 999px;
+  transition: height 280ms ease;
+}
+
+/* 7. Climate */
+.dl-climate-svg {
+  width: 78cqw;
+  height: 72cqw;
+  margin: auto;
+  display: block;
+}
+
+/* 8. Messages */
+.dl-msgs {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5cqw;
+  margin: auto 0;
+}
+
+.dl-bubble {
+  max-width: 82%;
+  padding: 4.2cqw 5.6cqw;
+  border-radius: 6cqw;
+  font-size: 4.9cqw;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.dl-bubble--in {
+  align-self: flex-start;
+  background: #eaeae7;
+  color: #18181b;
+}
+
+.dl-bubble--out {
+  align-self: flex-end;
+  background: linear-gradient(180deg, #ff703d 0%, #f24a16 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(242, 74, 22, 0.52);
+}
+
+.dl-typing {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 2cqw;
+  padding: 4cqw 5.4cqw;
+  border-radius: 999px;
+  background: #eaeae7;
+}
+
+.dl-typing span {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: #7c7e83;
+}
+
+/* 9. Hydration */
+.dl-hydra-val {
+  position: relative;
+  z-index: 2;
+  font-size: 16cqw;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4cqw;
+  margin-bottom: auto;
+}
+
+.dl-hydra-val span {
+  font-size: 6cqw;
+  font-weight: 500;
+  color: #93959b;
+  margin-left: 1.2cqw;
+}
+
+.dl-hydra-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dl-hydra-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.7cqw;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* 10. Wallet */
+.dl-wallet-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4cqw;
+}
+
+.dl-wallet-back {
+  position: absolute;
+  width: 78cqw;
+  height: 46cqw;
+  border-radius: 5.5cqw;
+  background: linear-gradient(180deg, #f4f5f6 0%, #dadce0 100%);
+  transform: translateY(-4cqw) rotate(-2deg);
+}
+
+.dl-wallet-metro {
+  position: relative;
+  width: 78cqw;
+  height: 48cqw;
+  border-radius: 5.5cqw;
+  padding: 5.5cqw 6.5cqw;
+  background: linear-gradient(145deg, #ff814e 0%, #f54e19 100%);
+  box-shadow: 0 18px 28px -10px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 420ms cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.dl-wallet-metro__title {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.dl-wallet-metro__sub {
+  font-family: var(--font-mono);
+  font-size: 4.1cqw;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 11. Reminders */
+.dl-rem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8cqw;
+  margin: auto 0;
+}
+
+.dl-rem-item {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 3.6cqw;
+  font-size: 5.1cqw;
+  font-weight: 500;
+  color: #161618;
+  text-align: left;
+}
+
+.dl-rem-check {
+  width: 8.6cqw;
+  height: 8.6cqw;
+  border-radius: 50%;
+  border: 1.8px solid #c6c7cb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5cqw;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+  transition: all 220ms ease;
+}
+
+.dl-rem-item.is-done .dl-rem-check {
+  background: linear-gradient(180deg, #ff6c39 0%, #f24a16 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 14px -4px rgba(242, 74, 22, 0.55);
+}
+
+.dl-rem-item.is-done span:last-child {
+  color: #93959b;
+  text-decoration: line-through;
+}
+
+.dl-rem-bar {
+  height: 2.2cqw;
+  border-radius: 999px;
+  background: #e6e6e3;
+  overflow: hidden;
+}
+
+.dl-rem-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6d3a 0%, #f44a16 100%);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 12. Front door */
+.dl-lock-title {
+  font-size: 11.2cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.dl-lock-sub {
+  font-size: 4.5cqw;
+  color: #8b8d94;
+  margin-top: 1.5cqw;
+}
+
+.dl-lock-track {
+  position: relative;
+  width: 100%;
+  height: 20cqw;
+  border: none;
+  border-radius: 999px;
+  padding: 2cqw;
+  background: linear-gradient(90deg, #27272a 0%, #3a2219 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dl-lock-dots {
+  display: flex;
+  gap: 2.6cqw;
+  padding: 0 6cqw;
+}
+
+.dl-lock-dots span {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  background: #8f9198;
+}
+
+.dl-lock-knob {
+  position: absolute;
+  top: 2cqw;
+  bottom: 2cqw;
+  width: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff7947 0%, #f34b16 100%);
+  box-shadow: 0 0 24px rgba(243, 75, 22, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6.4cqw;
+  color: #ffffff;
+  transition: left 360ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+@media (max-width: 780px) {
+  .dl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .dl-grid {
+    grid-template-columns: 1fr;
+  }
+}

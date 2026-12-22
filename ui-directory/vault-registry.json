@@ -1,0 +1,181 @@
+{
+  "vaultRoot": "/Users/jacob/UI-Directory",
+  "collections": [
+    {
+      "id": "001-flight-bento-ui",
+      "slug": "flight-bento",
+      "title": "Flight Bento UI (HKG → HND)",
+      "referenceMedia": "xtractvideo-2133493647064879265-1-1440x1800-mp4.mp4",
+      "componentsDir": "src/components",
+      "components": [
+        "FlightTrackerCard",
+        "WorldClockCard",
+        "SeatSelectorCard",
+        "AltitudeCard",
+        "BaggageCard",
+        "HeadingCompassCard",
+        "AirportExpressCard",
+        "BoardingPassCard",
+        "RoamingEsimCard"
+      ],
+      "tags": ["bento", "travel", "flight", "globe", "map", "boarding-pass", "light"]
+    },
+    {
+      "id": "002-agent-states",
+      "slug": "agent-states",
+      "title": "Agent States — 8 Status Indicators",
+      "sourceUrl": "https://x.com/guanmo_ai/status/2133762928549503305",
+      "referenceMedia": "downloads/2133762928549503305.mp4",
+      "componentsDir": "src/vault/agent-states",
+      "components": ["AgentStatePill", "AgentStatesShowcase"],
+      "tags": ["ai", "agent", "led-matrix", "pills", "status", "dark"]
+    },
+    {
+      "id": "003-quick-actions-overlay",
+      "slug": "quick-actions",
+      "title": "Quick Actions Morph Overlay",
+      "sourceUrl": "https://x.com/guanmo_ai/status/2133713864566988947",
+      "referenceMedia": "downloads/2133713864566988947.mp4",
+      "componentsDir": "src/vault/quick-actions",
+      "components": ["QuickActionsOverlay", "PromisesToPayCard", "QuickActionsShowcase"],
+      "tags": ["overlay", "glassmorphism", "fintech", "menu", "morph", "light"]
+    },
+    {
+      "id": "004-audio-studio-bento",
+      "slug": "audio-studio",
+      "title": "Soft Signal — Dark Audio Studio Bento",
+      "sourceUrl": "https://x.com/guanmo_ai/status/2133366818937176293",
+      "referenceMedia": "downloads/2133366818937176293.mp4",
+      "componentsDir": "src/vault/audio-studio",
+      "components": [
+        "VinylPlayerCard",
+        "SpectrumCard",
+        "TempoDialCard",
+        "DrumPadsCard",
+        "MixerCard",
+        "StereoFieldCard",
+        "LoopEditorCard",
+        "KeyboardCard",
+        "OutputCard"
+      ],
+      "tags": ["bento", "audio", "daw", "music", "vinyl", "piano", "dark"]
+    },
+    {
+      "id": "005-daily-life-bento",
+      "slug": "daily-life",
+      "title": "Daily Life — Warm Vermilion Bento",
+      "sourceUrl": "https://x.com/guanmo_ai/status/2133049729453838503",
+      "referenceMedia": "downloads/2133049729453838503.mp4",
+      "componentsDir": "src/vault/daily-life",
+      "components": [
+        "AlarmCard",
+        "WeatherCard",
+        "PourOverCard",
+        "ToWorkCard",
+        "NowPlayingCard",
+        "StepsCard",
+        "ClimateCard",
+        "MessagesCard",
+        "HydrationCard",
+        "WalletCard",
+        "RemindersCard",
+        "FrontDoorCard"
+      ],
+      "tags": ["bento", "widgets", "ios", "vermilion", "mixed-theme"]
+    },
+    {
+      "id": "006-micro-physics-bento",
+      "slug": "micro-physics",
+      "title": "Micro-Physics — Spring Interaction Bento",
+      "sourceUrl": "https://x.com/guanmo_ai/status/2131358838351659465",
+      "referenceMedia": "downloads/2131358838351659465.mp4",
+      "componentsDir": "src/vault/micro-physics",
+      "components": [
+        "FocusTimerCard",
+        "TapAndPayCard",
+        "VoiceAiCard",
+        "ReadingStreakCard",
+        "StudioMixCard",
+        "CourierCard",
+        "StudioTempCard",
+        "ReleaseDeployCard",
+        "FastChargeCard",
+        "SprintChecklistCard",
+        "RenderingCard",
+        "FocusModeCard"
+      ],
+      "tags": ["bento", "spring", "micro-interactions", "toggles", "pay", "deploy"]
+    },
+    {
+      "id": "007-pip-and-tuner",
+      "slug": "pip-and-tuner",
+      "title": "Pip Cookie Preferences & FM Radio Tuner",
+      "referenceMedia": "downloads/007-screen-recording.mp4",
+      "componentsDir": "src/vault/pip-and-tuner",
+      "components": ["CookiePreferencesCard", "FmTunerDial", "PipAndTunerShowcase"],
+      "tags": ["cookies", "mascot", "frog", "toggles", "fm-tuner", "ruler-picker", "physics", "light"]
+    },
+    {
+      "id": "008-agent-ops",
+      "slug": "agent-ops",
+      "title": "Agent Ops — Dark SaaS Widgets (Agents, Integrations, Usage)",
+      "referenceMedia": [
+        "downloads/008-agent-ops/00-agent-time-card.png",
+        "downloads/008-agent-ops/01-task-progress-pill.mp4",
+        "downloads/008-agent-ops/02-integration-carousel.mp4",
+        "downloads/008-agent-ops/03-sync-hub.mp4",
+        "downloads/008-agent-ops/04-sales-dashboard.mp4",
+        "downloads/008-agent-ops/05-usage-credits-hover.mp4",
+        "downloads/008-agent-ops/06-usage-credits.mp4"
+      ],
+      "componentsDir": "src/vault/agent-ops",
+      "components": [
+        "AgentTimeCard",
+        "TaskProgressPill",
+        "IntegrationCarousel",
+        "SyncHubCard",
+        "SalesDashboardCard",
+        "UsageCreditsCard",
+        "AgentOpsShowcase"
+      ],
+      "tags": ["saas", "dashboard", "agents", "integrations", "charts", "usage", "credits", "dark"]
+    },
+    {
+      "id": "009-skyfly",
+      "slug": "skyfly",
+      "title": "SkyFly — Flight Booking App (Onboarding, Home, Details)",
+      "referenceMedia": ["downloads/009-skyfly/00-skyfly-three-screens.webp"],
+      "componentsDir": "src/vault/skyfly",
+      "components": [
+        "SkyFlyApp",
+        "PhoneFrame",
+        "OnboardingScreen",
+        "HomeScreen",
+        "DetailsScreen",
+        "SkyFlyShowcase"
+      ],
+      "tags": ["mobile", "travel", "flights", "onboarding", "gauge", "bottom-sheet", "ios", "light"]
+    },
+    {
+      "id": "010-merchant-kit",
+      "slug": "merchant-kit",
+      "title": "Merchant Kit — Light Fintech Sections (Payments, Disputes, Onboarding)",
+      "referenceMedia": [
+        "downloads/010-merchant-kit/00-processing-steps.png",
+        "downloads/010-merchant-kit/01-product-switcher-dispute-flow.mp4",
+        "downloads/010-merchant-kit/02-protection-feature-cards.mp4"
+      ],
+      "componentsDir": "src/vault/merchant-kit",
+      "components": [
+        "ProductSwitcher",
+        "DisputeFlow",
+        "ConnectCard",
+        "MonitorCard",
+        "PreventionCard",
+        "ProcessingSteps",
+        "MerchantKitShowcase"
+      ],
+      "tags": ["fintech", "payments", "chargebacks", "marketing", "hero", "onboarding", "radar", "light"]
+    }
+  ]
+}
