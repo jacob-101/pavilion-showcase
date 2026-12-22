@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Isometric Renewable Energy — Horizon Pavilion</title>
+    <meta
+      name="description"
+      content="Interactive isometric renewable energy showcase with painterly grass stipple reveals, flocking particle metrics, and seamless day-to-night energy dynamics."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/energy.css?v=1" />
+  </head>
+  <body data-theme="day">
+    <main class="energy-stage">
+      <!-- WHISPER-QUIET FLOATING SCENE CONTROLS -->
+      <div class="energy-toolbar" role="toolbar" aria-label="Scene controls">
+        <div class="time-pill" role="radiogroup" aria-label="Time of day">
+          <button
+            class="time-btn is-active"
+            id="btnDay"
+            type="button"
+            role="radio"
+            aria-checked="true"
+            title="Switch to daytime solar peak"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2.5" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="21.5" />
+              <line x1="4.9" y1="4.9" x2="6.3" y2="6.3" />
+              <line x1="17.7" y1="17.7" x2="19.1" y2="19.1" />
+              <line x1="2.5" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="21.5" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
+              <line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
+            </svg>
+            <span>Day</span>
+          </button>
+          <button
+            class="time-btn"
+            id="btnNight"
+            type="button"
+            role="radio"
+            aria-checked="false"
+            title="Switch to night wind &amp; depot charging"
+          >
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span>Night</span>
+          </button>
+        </div>
+
+        <span class="toolbar-sep" aria-hidden="true"></span>
+
+        <button
+          class="ctrl-btn is-active"
+          id="btnAutoStory"
+          type="button"
+          aria-pressed="true"
+          title="Toggle choreographed day-to-night cycle"
+        >
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Auto cycle</span>
+        </button>
+
+        <button
+          class="ctrl-btn icon-only"
+          id="btnReplay"
+          type="button"
+          aria-label="Replay stipple reveal animation"
+          title="Replay stipple reveal"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- THREE ISOMETRIC RENEWABLE ENERGY CARDS -->
+      <section class="cards-grid" aria-label="Renewable energy systems">
+        <!-- CARD 1: SUN ON THE ROOF -->
+        <article class="energy-card" data-card="solar" id="cardSolar">
+          <div class="card-visual">
+            <canvas
+              class="scene-canvas"
+              id="canvasSolar"
+              aria-label="Isometric illustration of a solar-powered home with an EV charging in the garage"
+            ></canvas>
+            <div class="visual-fade" aria-hidden="true"></div>
+          </div>
+          <div class="card-copy">
+            <h2 class="card-title">Sun on the roof</h2>
+            <p class="card-desc">
+              Runs the house from breakfast<br />and has the battery full by three.
+            </p>
+            <button class="card-cta" type="button" data-open-panel="solar">
+              <span>Size your roof</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2: WIND AFTER DARK -->
+        <article class="energy-card" data-card="wind" id="cardWind">
+          <div class="card-visual">
+            <canvas
+              class="scene-canvas"
+              id="canvasWind"
+              aria-label="Isometric illustration of wind turbines turning on a grassy and golden hillside"
+            ></canvas>
+            <div class="visual-fade" aria-hidden="true"></div>
+          </div>
+          <div class="card-copy">
+            <h2 class="card-title">Wind after dark</h2>
+            <p class="card-desc">
+              When the sun goes down, the<br />turbines on the hill take over.
+            </p>
+            <button class="card-cta" type="button" data-open-panel="wind">
+              <span>Meet the turbines</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: CHARGED BY MORNING -->
+        <article class="energy-card" data-card="depot" id="cardDepot">
+          <div class="card-visual">
+            <canvas
+              class="scene-canvas"
+              id="canvasDepot"
+              aria-label="Isometric illustration of an electric semi-truck plugged into fast chargers at a depot"
+            ></canvas>
+            <div class="visual-fade" aria-hidden="true"></div>
+          </div>
+          <div class="card-copy">
+            <h2 class="card-title">Charged by morning</h2>
+            <p class="card-desc">
+              Trucks plug in any time and fill<br />up while power is cheapest.
+            </p>
+            <button class="card-cta" type="button" data-open-panel="depot">
+              <span>Plan a depot</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- INTERACTIVE MICRO-SIMULATOR PANEL (OPENS FROM CARD CTAs) -->
+      <div class="sim-backdrop" id="simBackdrop" aria-hidden="true"></div>
+      <aside class="sim-drawer" id="simDrawer" role="dialog" aria-modal="true" aria-labelledby="simTitle" aria-hidden="true">
+        <header class="sim-header">
+          <div>
+            <span class="sim-eyebrow" id="simEyebrow">Roof Sizer</span>
+            <h3 class="sim-title" id="simTitle">Size your roof</h3>
+          </div>
+          <button class="sim-close" id="simClose" type="button" aria-label="Close configurator">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="sim-body" id="simBody"></div>
+
+        <footer class="sim-footer">
+          <button class="sim-done" id="simDone" type="button">Apply to live scene</button>
+        </footer>
+      </aside>
+
+      <!-- WHISPER-QUIET SITE TAB SWITCHER -->
+      <nav class="energy-site-nav" aria-label="Site sections">
+        <a class="e-nav-tab" href="/">GIFs &amp; Stickers</a>
+        <a class="e-nav-tab" href="/ui">UI Kit</a>
+        <a class="e-nav-tab" href="/mizzle">Mizzle</a>
+        <a class="e-nav-tab" href="/harlow">Harlow</a>
+        <a class="e-nav-tab" href="/closet">Closet</a>
+        <a class="e-nav-tab is-active" href="/energy" aria-current="page">Energy</a>
+        <a class="e-nav-tab" href="/cache">Cache</a>
+      </nav>
+    </main>
+
+    <script src="/energy.js?v=2"></script>
+  </body>
+</html>

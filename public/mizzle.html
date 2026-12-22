@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIZZLE — Spring Rain Collection 04</title>
+    <meta
+      name="description"
+      content="MIZZLE interactive 3D clothing rail for children's glossy raincoats — Spring Rain Collection 04."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,800;1,9..40,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/mizzle.css?v=2" />
+  </head>
+  <body>
+    <div class="mizzle-app" id="mizzleApp">
+      <!-- TOP MARQUEE BANNER -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>MIZZLE &nbsp;/&nbsp; SPRING RAIN &nbsp;&bull;&nbsp; MADE TO SPLASH</span>
+          <span>MIZZLE &nbsp;/&nbsp; SPRING RAIN &nbsp;&bull;&nbsp; MADE TO SPLASH</span>
+          <span>MIZZLE &nbsp;/&nbsp; SPRING RAIN &nbsp;&bull;&nbsp; MADE TO SPLASH</span>
+          <span>MIZZLE &nbsp;/&nbsp; SPRING RAIN &nbsp;&bull;&nbsp; MADE TO SPLASH</span>
+          <span>MIZZLE &nbsp;/&nbsp; SPRING RAIN &nbsp;&bull;&nbsp; MADE TO SPLASH</span>
+          <span>MIZZLE &nbsp;/&nbsp; SPRING RAIN &nbsp;&bull;&nbsp; MADE TO SPLASH</span>
+        </div>
+      </div>
+
+      <!-- HEADER -->
+      <header class="mizzle-header">
+        <button class="header-left-btn" id="headerLeftBtn" type="button" aria-label="Collection 04">
+          <span id="headerLeftLabel">COLLECTION 04</span>
+        </button>
+
+        <button class="mizzle-logo" id="mizzleLogoBtn" type="button" aria-label="MIZZLE Home — Return to rail">
+          <span>MIZZLE</span>
+        </button>
+
+        <button class="bag-pill" id="bagBtn" type="button" aria-label="Open shopping bag">
+          <span>BAG</span>
+          <span class="bag-count" id="bagCount">00</span>
+        </button>
+      </header>
+
+      <!-- MAIN INTERACTIVE RAIL & DETAIL STAGE -->
+      <main class="stage-viewport" id="stageViewport">
+        <h1 class="sr-only">MIZZLE — Spring Rain Collection 04</h1>
+
+        <!-- 3D CLOTHING RAIL LAYER (recedes softly when in detail mode) -->
+        <section class="rail-scene" id="railScene" aria-label="Interactive clothing rail">
+          <div class="rail-assembly" id="railAssembly">
+            <!-- Double horizontal bar + wall mount brackets -->
+            <div class="rail-bar-wrap" aria-hidden="true">
+              <div class="rail-bracket left">
+                <span class="screw"></span>
+                <span class="screw"></span>
+              </div>
+              <div class="rail-bars">
+                <span class="rail-rod top"></span>
+                <span class="rail-rod bottom"></span>
+              </div>
+              <div class="rail-bracket right">
+                <span class="screw"></span>
+                <span class="screw"></span>
+              </div>
+            </div>
+
+            <!-- 6 Hanging Raincoats -->
+            <div class="rail-hangers" id="railHangers" role="list"></div>
+          </div>
+        </section>
+
+        <!-- OVERVIEW FOOTER BAR (Coat title + price left, VIEW THE COAT pill right) -->
+        <div class="overview-footer" id="overviewFooter">
+          <div class="overview-meta">
+            <div class="overview-name" id="overviewName">Duck Coat</div>
+            <div class="overview-price" id="overviewPrice">$64</div>
+          </div>
+          <button class="view-coat-btn" id="viewCoatBtn" type="button">VIEW THE COAT</button>
+        </div>
+
+        <!-- DETAIL VIEW OVERLAY (Foreground coat + swinging price tag + product panel) -->
+        <section class="detail-layer" id="detailLayer" aria-label="Coat details" aria-hidden="true">
+          <div class="detail-left">
+            <div class="detail-coat-rig" id="detailCoatRig" title="Drag gently to swing coat">
+              <img class="detail-coat-img" id="detailCoatImg" src="/mizzle-assets/coat-3-duck.webp" alt="Duck Coat" draggable="false" />
+            </div>
+
+            <!-- Swinging Price Tag pinned on string -->
+            <div class="price-tag-rig" id="priceTagRig" aria-label="Price tag">
+              <span class="tag-pin" aria-hidden="true"></span>
+              <div class="tag-pendulum" id="tagPendulum">
+                <svg class="tag-string" viewBox="0 0 24 88" fill="none" aria-hidden="true">
+                  <path d="M12 0 C12 28, 10 56, 12 86" stroke="#32120C" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <div class="hang-tag">
+                  <span class="tag-hole"></span>
+                  <span class="tag-price" id="tagPrice">$64</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-right" id="detailRight">
+            <div class="detail-copy">
+              <h2 class="detail-title" id="detailTitle">Duck Coat</h2>
+              <p class="detail-subtitle" id="detailSubtitle">Sunny yellow</p>
+            </div>
+
+            <div class="size-row" id="sizeRow" role="radiogroup" aria-label="Select size">
+              <button class="size-btn" type="button" data-size="2Y" role="radio" aria-checked="false">2Y</button>
+              <button class="size-btn" type="button" data-size="4Y" role="radio" aria-checked="false">4Y</button>
+              <button class="size-btn is-selected" type="button" data-size="6Y" role="radio" aria-checked="true">6Y</button>
+              <button class="size-btn" type="button" data-size="8Y" role="radio" aria-checked="false">8Y</button>
+            </div>
+
+            <button class="add-bag-btn" id="addBagBtn" type="button">ADD TO BAG</button>
+
+            <div class="carousel-nav">
+              <button class="arrow-circle" id="prevCoatBtn" type="button" aria-label="Previous coat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M19 12H5M11 6L5 12L11 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span class="carousel-counter" id="carouselCounter">03 / 06</span>
+              <button class="arrow-circle" id="nextCoatBtn" type="button" aria-label="Next coat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- WHISPER-QUIET SITE TAB SWITCHER -->
+      <nav class="mizzle-site-nav" aria-label="Site sections">
+        <a class="m-nav-tab" href="/">GIFs &amp; Stickers</a>
+        <a class="m-nav-tab" href="/ui">UI Kit</a>
+        <a class="m-nav-tab is-active" href="/mizzle" aria-current="page">Mizzle</a>
+        <a class="m-nav-tab" href="/harlow">Harlow</a>
+        <a class="m-nav-tab" href="/closet">Closet</a>
+        <a class="m-nav-tab" href="/energy">Energy</a>
+        <a class="m-nav-tab" href="/cache">Cache</a>
+      </nav>
+    </div>
+
+    <!-- SHOPPING BAG DRAWER -->
+    <div class="bag-backdrop" id="bagBackdrop" aria-hidden="true"></div>
+    <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
+      <div class="bag-drawer-head">
+        <div>
+          <h2 id="bagDrawerTitle">YOUR BAG</h2>
+          <p class="bag-drawer-sub" id="bagDrawerSub">Collection 04 · Spring Rain</p>
+        </div>
+        <button class="bag-close-btn" id="bagCloseBtn" type="button" aria-label="Close bag">×</button>
+      </div>
+
+      <div class="bag-items" id="bagItems"></div>
+
+      <div class="bag-drawer-foot" id="bagDrawerFoot">
+        <div class="bag-total-row">
+          <span>SUBTOTAL</span>
+          <strong id="bagSubtotal">$0</strong>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" type="button">CHECKOUT</button>
+      </div>
+    </aside>
+
+    <div class="mizzle-toast" id="mizzleToast" role="status" aria-live="polite"></div>
+
+    <script src="/mizzle.js?v=2"></script>
+  </body>
+</html>

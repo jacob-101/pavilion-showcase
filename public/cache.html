@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic Cache Flow — Horizon Pavilion</title>
+    <meta
+      name="description"
+      content="Interactive Semantic Cache Flow analytics visualization with animated pixel-matrix Sankey lanes, rolling digit-drum metrics, path hover tooltips, source filters, and light/dark modes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/cache.css?v=1" />
+  </head>
+  <body data-theme="light">
+    <main class="cache-stage">
+      <!-- WHISPER-QUIET FLOATING THEME & INTERACTION CONTROLS -->
+      <div class="cache-toolbar" role="toolbar" aria-label="Appearance controls">
+        <div class="theme-pill" role="radiogroup" aria-label="Color theme">
+          <button
+            class="theme-btn is-active"
+            id="btnLight"
+            type="button"
+            role="radio"
+            aria-checked="true"
+            title="Light mode"
+          >
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2.5" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="21.5" />
+              <line x1="4.9" y1="4.9" x2="6.3" y2="6.3" />
+              <line x1="17.7" y1="17.7" x2="19.1" y2="19.1" />
+              <line x1="2.5" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="21.5" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
+              <line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
+            </svg>
+            <span>Light</span>
+          </button>
+          <button
+            class="theme-btn"
+            id="btnDark"
+            type="button"
+            role="radio"
+            aria-checked="false"
+            title="Dark mode"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN SEMANTIC CACHE CARD -->
+      <section class="cache-card" id="cacheCard" aria-label="Semantic cache telemetry">
+        <!-- HEADER ROW -->
+        <header class="card-header">
+          <div class="brand-group">
+            <span class="cluster-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="6.5" y="1.5" width="3" height="3" rx="0.8" fill="#3B82F6" />
+                <rect x="1.5" y="6.5" width="3" height="3" rx="0.8" fill="#3B82F6" />
+                <rect x="6.5" y="6.5" width="3" height="3" rx="0.8" fill="#93C5FD" />
+                <rect x="11.5" y="6.5" width="3" height="3" rx="0.8" fill="#3B82F6" />
+                <rect x="6.5" y="11.5" width="3" height="3" rx="0.8" fill="#3B82F6" />
+              </svg>
+            </span>
+            <h1 class="card-heading">Semantic cache</h1>
+            <span class="header-divider" aria-hidden="true"></span>
+            <span class="card-subtitle">Support assistant</span>
+          </div>
+
+          <div class="range-group" role="radiogroup" aria-label="Timeframe">
+            <button class="range-btn" type="button" data-range="24h" role="radio" aria-checked="false">24h</button>
+            <button class="range-btn is-active" type="button" data-range="7d" role="radio" aria-checked="true">7d</button>
+            <button class="range-btn" type="button" data-range="30d" role="radio" aria-checked="false">30d</button>
+          </div>
+        </header>
+
+        <!-- HERO KPI -->
+        <div class="hero-kpi">
+          <div class="hero-metric-row">
+            <div class="hero-value" aria-live="polite">
+              <span class="odometer" id="heroPctDrum">61.9</span>
+              <span class="hero-unit">%</span>
+            </div>
+            <span class="delta-badge" id="heroDelta">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9L9 3" />
+                <path d="M4.2 3H9V7.8" />
+              </svg>
+              <span id="heroDeltaText">1.3 pts</span>
+            </span>
+          </div>
+          <p class="hero-caption" id="heroCaption">Answered from cache, last 7 days</p>
+        </div>
+
+        <!-- PIXEL-MATRIX SANKEY FLOW DIAGRAM -->
+        <div class="flow-stage" id="flowStage">
+          <canvas
+            class="flow-canvas"
+            id="flowCanvas"
+            aria-label="Animated semantic cache request flow from Intercom, Slack, and API through cache hit or miss and model routing to answered or errored outcomes"
+          ></canvas>
+
+          <!-- INTERACTIVE NODE PILL OVERLAYS (positioned dynamically to match node bars!) -->
+          <div class="flow-nodes" id="flowNodes">
+            <!-- Left source badges -->
+            <button class="node-pill source-node" id="nodeIntercom" data-source="intercom" type="button">
+              <span class="ico-intercom" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                  <rect width="20" height="20" rx="5" fill="#2580F5" />
+                  <path d="M6.2 6.6V11.2M8.7 5.5V12.2M11.3 5.5V12.2M13.8 6.6V11.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M6.4 13.6C7.6 14.5 9.1 14.8 10 14.8C10.9 14.8 12.4 14.5 13.6 13.6" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span>Intercom</span>
+            </button>
+
+            <button class="node-pill source-node" id="nodeSlack" data-source="slack" type="button">
+              <span class="ico-slack" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 15a2 2 0 1 1-2-2h2v2zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5z" fill="#E01E5A" />
+                  <path d="M9 6a2 2 0 1 1 2-2v2H9zm0 1a2 2 0 1 1 0 4H4a2 2 0 1 1 0-4h5z" fill="#36C5F0" />
+                  <path d="M18 9a2 2 0 1 1 2 2h-2V9zm-1 0a2 2 0 1 1-4 0V4a2 2 0 1 1 4 0v5z" fill="#2EB67D" />
+                  <path d="M15 18a2 2 0 1 1-2 2v-2h2zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5z" fill="#ECB22E" />
+                </svg>
+              </span>
+              <span>Slack</span>
+            </button>
+
+            <button class="node-pill source-node" id="nodeApi" data-source="api" type="button">
+              <span class="ico-code" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17" />
+                  <polyline points="16 7 21 12 16 17" />
+                </svg>
+              </span>
+              <span>API</span>
+            </button>
+
+            <!-- Middle stage labels -->
+            <div class="node-pill stage-node" id="nodeCacheHit">
+              <span class="ico-cache" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2580F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="6" rx="7" ry="3" />
+                  <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+                  <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+                </svg>
+              </span>
+              <span>Cache hit</span>
+            </div>
+
+            <div class="node-pill stage-node" id="nodeMiss">
+              <span class="ico-muted" aria-hidden="true">
+                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                </svg>
+              </span>
+              <span>Miss</span>
+            </div>
+
+            <div class="node-pill stage-node" id="nodeFast">
+              <span class="ico-muted" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+                  <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+                </svg>
+              </span>
+              <span>Fast model</span>
+            </div>
+
+            <div class="node-pill stage-node" id="nodeLarge">
+              <span class="ico-muted" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+                  <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+                </svg>
+              </span>
+              <span>Large model</span>
+            </div>
+
+            <!-- Right outcome badges -->
+            <div class="node-pill outcome-node" id="nodeAnswered">
+              <span class="ico-answered" aria-hidden="true">
+                <svg width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="#189A58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <polyline points="8.5 12.2 11 14.7 16 9.5" />
+                </svg>
+              </span>
+              <span>Answered</span>
+            </div>
+
+            <div class="node-pill outcome-node error-pill" id="nodeErrors">
+              <span class="ico-error" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <line x1="12" y1="8" x2="12" y2="12.5" />
+                  <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span>Errors</span>
+            </div>
+          </div>
+
+          <!-- DYNAMIC HOVER TOOLTIP CARD -->
+          <div class="flow-tooltip" id="flowTooltip" role="tooltip" aria-hidden="true">
+            <div class="tt-title" id="ttTitle">Intercom, answered from cache</div>
+            <div class="tt-metric" id="ttMetric">156 requests a second</div>
+            <div class="tt-sub" id="ttSub">No model call</div>
+          </div>
+        </div>
+
+        <!-- SOURCE FILTER PILL BAR -->
+        <div class="filter-bar" role="group" aria-label="Filter by traffic source">
+          <button class="filter-pill" type="button" data-filter="intercom" aria-pressed="false">
+            <span class="ico-intercom" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                <rect width="20" height="20" rx="5" fill="#2580F5" />
+                <path d="M6.2 6.6V11.2M8.7 5.5V12.2M11.3 5.5V12.2M13.8 6.6V11.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M6.4 13.6C7.6 14.5 9.1 14.8 10 14.8C10.9 14.8 12.4 14.5 13.6 13.6" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Intercom</span>
+          </button>
+
+          <button class="filter-pill" type="button" data-filter="slack" aria-pressed="false">
+            <span class="ico-slack" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M6 15a2 2 0 1 1-2-2h2v2zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5z" fill="#E01E5A" />
+                <path d="M9 6a2 2 0 1 1 2-2v2H9zm0 1a2 2 0 1 1 0 4H4a2 2 0 1 1 0-4h5z" fill="#36C5F0" />
+                <path d="M18 9a2 2 0 1 1 2 2h-2V9zm-1 0a2 2 0 1 1-4 0V4a2 2 0 1 1 4 0v5z" fill="#2EB67D" />
+                <path d="M15 18a2 2 0 1 1-2 2v-2h2zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5z" fill="#ECB22E" />
+              </svg>
+            </span>
+            <span>Slack</span>
+          </button>
+
+          <button class="filter-pill" type="button" data-filter="api" aria-pressed="false">
+            <span class="ico-code" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 7 3 12 8 17" />
+                <polyline points="16 7 21 12 16 17" />
+              </svg>
+            </span>
+            <span>API</span>
+          </button>
+        </div>
+
+        <!-- BOTTOM 3 KPI CARDS WITH VERTICAL ROLLING DIGIT DRUMS -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Requests</span>
+            <div class="kpi-val-row">
+              <span class="odometer" id="kpiReqDrum">437</span>
+              <span class="kpi-unit">/s</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">To a model</span>
+            <div class="kpi-val-row">
+              <span class="odometer" id="kpiModelDrum">167</span>
+              <span class="kpi-unit">/s</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Errors</span>
+            <div class="kpi-val-row">
+              <span class="odometer" id="kpiErrDrum">0.39</span>
+              <span class="kpi-unit kpi-unit-tight">%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHISPER-QUIET SITE TAB SWITCHER -->
+      <nav class="cache-site-nav" aria-label="Site sections">
+        <a class="cf-nav-tab" href="/">GIFs &amp; Stickers</a>
+        <a class="cf-nav-tab" href="/ui">UI Kit</a>
+        <a class="cf-nav-tab" href="/mizzle">Mizzle</a>
+        <a class="cf-nav-tab" href="/harlow">Harlow</a>
+        <a class="cf-nav-tab" href="/closet">Closet</a>
+        <a class="cf-nav-tab" href="/energy">Energy</a>
+        <a class="cf-nav-tab is-active" href="/cache" aria-current="page">Cache</a>
+      </nav>
+    </main>
+
+    <script src="/cache.js?v=1"></script>
+  </body>
+</html>

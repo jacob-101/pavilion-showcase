@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Closet — Getting Dressed, Made Fun</title>
+    <meta
+      name="description"
+      content="Interactive mobile wardrobe outfit builder with 3-tier carousel, closet split picker, Maya AI stylist sheet, and weekly outfit rail."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/closet.css?v=1" />
+  </head>
+  <body>
+    <main class="closet-stage">
+      <h1 class="sr-only">Closet Outfit Builder Mobile App</h1>
+
+      <!-- IPHONE 16 PRO TITANIUM MOCKUP FRAME -->
+      <div class="iphone-frame" id="iphoneFrame">
+        <!-- Side hardware buttons (decorative) -->
+        <span class="hw-btn hw-mute" aria-hidden="true"></span>
+        <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+        <span class="hw-btn hw-vol-dn" aria-hidden="true"></span>
+        <span class="hw-btn hw-power" aria-hidden="true"></span>
+
+        <div class="iphone-screen" id="iphoneScreen">
+          <!-- iOS Status Bar + Dynamic Island -->
+          <div class="ios-status" aria-hidden="true">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island">
+              <span class="island-lens"></span>
+            </div>
+            <div class="ios-indicators">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+                <rect x="0" y="7" width="3" height="4" rx="1" />
+                <rect x="4.5" y="5" width="3" height="6" rx="1" />
+                <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
+                <rect x="13.5" y="0" width="3" height="11" rx="1" />
+              </svg>
+              <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor">
+                <path d="M8 9.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM4.7 7.1a4.7 4.7 0 0 1 6.6 0l1.1-1.1a6.3 6.3 0 0 0-8.8 0l1.1 1.1zM2 4.4a8.5 8.5 0 0 1 12 0l1.1-1.1a10.1 10.1 0 0 0-14.2 0L2 4.4z" />
+              </svg>
+              <svg width="24" height="11" viewBox="0 0 25 12" fill="none">
+                <rect x="0.7" y="0.7" width="20.6" height="10.6" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+                <rect x="2.4" y="2.4" width="17.2" height="7.2" rx="1.6" fill="currentColor" />
+                <path d="M23 4.2v3.6a1.4 1.4 0 0 0 0-3.6z" fill="currentColor" opacity="0.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 1: DAILY OUTFIT BUILDER ("Tuesday" / "9°, rain from four")
+               ============================================================ -->
+          <section class="app-view view-builder is-active" id="viewBuilder" aria-label="Daily outfit builder">
+            <header class="view-header">
+              <div>
+                <h2 class="screen-title" id="builderDayTitle">Tuesday</h2>
+                <p class="screen-sub" id="builderWeather">9&deg;, rain from four</p>
+              </div>
+              <button class="icon-fab" id="openClosetBtn" type="button" aria-label="Open full closet picker">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <circle cx="6.2" cy="6.2" r="2" />
+                  <circle cx="11.8" cy="6.2" r="2" />
+                  <circle cx="6.2" cy="11.8" r="2" />
+                  <circle cx="11.8" cy="11.8" r="2" />
+                </svg>
+              </button>
+            </header>
+
+            <!-- 3-Tier Interactive Horizontal Carousels -->
+            <div class="outfit-carousel" id="outfitCarousel">
+              <!-- Tier 1: Tops -->
+              <div class="tier-row tier-top" id="tierTop" data-tier="top" aria-label="Swipe tops">
+                <button class="tier-peek peek-left" type="button" data-dir="-1" aria-label="Previous top">
+                  <img id="topPrevImg" src="" alt="" draggable="false" />
+                </button>
+                <div class="tier-center">
+                  <img id="topCurrImg" src="" alt="Selected top" draggable="false" />
+                </div>
+                <button class="tier-peek peek-right" type="button" data-dir="1" aria-label="Next top">
+                  <img id="topNextImg" src="" alt="" draggable="false" />
+                </button>
+              </div>
+
+              <!-- Tier 2: Bottoms -->
+              <div class="tier-row tier-bottom" id="tierBottom" data-tier="bottom" aria-label="Swipe bottoms">
+                <button class="tier-peek peek-left" type="button" data-dir="-1" aria-label="Previous bottoms">
+                  <img id="botPrevImg" src="" alt="" draggable="false" />
+                </button>
+                <div class="tier-center">
+                  <img id="botCurrImg" src="" alt="Selected bottoms" draggable="false" />
+                </div>
+                <button class="tier-peek peek-right" type="button" data-dir="1" aria-label="Next bottoms">
+                  <img id="botNextImg" src="" alt="" draggable="false" />
+                </button>
+              </div>
+
+              <!-- Tier 3: Shoes -->
+              <div class="tier-row tier-shoes" id="tierShoes" data-tier="shoes" aria-label="Swipe shoes">
+                <button class="tier-peek peek-left" type="button" data-dir="-1" aria-label="Previous shoes">
+                  <img id="shoePrevImg" src="" alt="" draggable="false" />
+                </button>
+                <div class="tier-center">
+                  <img id="shoeCurrImg" src="" alt="Selected shoes" draggable="false" />
+                </div>
+                <button class="tier-peek peek-right" type="button" data-dir="1" aria-label="Next shoes">
+                  <img id="shoeNextImg" src="" alt="" draggable="false" />
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Action Bar -->
+            <div class="builder-footer">
+              <button class="circle-action" id="shuffleBtn" type="button" aria-label="Shuffle outfit">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 3 21 3 21 8" />
+                  <line x1="4" y1="20" x2="21" y2="3" />
+                  <polyline points="21 16 21 21 16 21" />
+                  <line x1="15" y1="15" x2="21" y2="21" />
+                  <line x1="4" y1="4" x2="9" y2="9" />
+                </svg>
+              </button>
+
+              <button class="primary-pill" id="wearItBtn" type="button">Wear it</button>
+
+              <button class="maya-fab" id="openMayaBtn" type="button" aria-label="Ask Maya for outfit advice">
+                <img src="/closet-assets/maya-avatar.webp" alt="Maya" />
+                <span class="maya-q" aria-hidden="true">?</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 2: CLOSET SPLIT PICKER ("Closet" / "Tap to try it on")
+               ============================================================ -->
+          <section class="app-view view-closet" id="viewCloset" aria-label="Closet wardrobe picker" aria-hidden="true">
+            <header class="view-header">
+              <div>
+                <h2 class="screen-title">Closet</h2>
+                <p class="screen-sub">Tap to try it on</p>
+              </div>
+            </header>
+
+            <div class="closet-split">
+              <!-- Live Assembled Outfit Preview (Left) -->
+              <div class="closet-preview" id="closetPreview">
+                <img class="prev-top" id="closetPrevTop" src="" alt="Preview top" />
+                <img class="prev-bot" id="closetPrevBot" src="" alt="Preview bottoms" />
+                <img class="prev-shoe" id="closetPrevShoe" src="" alt="Preview shoes" />
+              </div>
+
+              <!-- Scrollable 2-Column Wardrobe Grid (Right) -->
+              <div class="closet-grid-scroll" id="closetGridScroll">
+                <div class="closet-grid" id="closetGrid"></div>
+              </div>
+            </div>
+
+            <div class="single-footer">
+              <button class="primary-pill full-pill" id="putItOnBtn" type="button">Put it on</button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 3: MAYA AI STYLIST SHEET ("Maya" / "Always has an opinion")
+               ============================================================ -->
+          <div class="maya-scrim" id="mayaScrim" aria-hidden="true"></div>
+          <section class="maya-sheet" id="mayaSheet" role="dialog" aria-modal="true" aria-labelledby="mayaTitle" aria-hidden="true">
+            <header class="maya-header">
+              <div class="maya-id">
+                <img class="maya-head-avatar" src="/closet-assets/maya-avatar.webp" alt="Maya" />
+                <div>
+                  <h2 class="maya-name" id="mayaTitle">Maya</h2>
+                  <p class="maya-sub">Always has an opinion</p>
+                </div>
+              </div>
+              <button class="maya-close" id="closeMayaBtn" type="button" aria-label="Close Maya stylist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            </header>
+
+            <div class="maya-thread" id="mayaThread"></div>
+
+            <form class="maya-composer" id="mayaForm" autocomplete="off">
+              <input
+                class="maya-input"
+                id="mayaInput"
+                type="text"
+                placeholder="Message Maya"
+                aria-label="Message Maya"
+              />
+              <button class="maya-send-btn" type="submit" aria-label="Send message">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5" />
+                  <polyline points="5 12 12 5 19 12" />
+                </svg>
+              </button>
+            </form>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 4: WEEKLY OUTFIT RAIL ("On the rail" / "4 days, no repeats")
+               ============================================================ -->
+          <section class="app-view view-rail" id="viewRail" aria-label="Weekly outfit rail" aria-hidden="true">
+            <header class="view-header">
+              <div>
+                <h2 class="screen-title">On the rail</h2>
+                <p class="screen-sub" id="railSub">4 days, no repeats</p>
+              </div>
+              <button class="icon-fab" id="railBackBtn" type="button" aria-label="Edit today's outfit" title="Back to builder">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+              </button>
+            </header>
+
+            <div class="weekly-rail-wrap">
+              <div class="chrome-bar" aria-hidden="true"></div>
+              <div class="weekly-rail-track" id="weeklyRailTrack"></div>
+            </div>
+
+            <div class="single-footer">
+              <button class="primary-pill full-pill" id="planNextBtn" type="button">Plan Wednesday</button>
+            </div>
+          </section>
+
+          <!-- Home Indicator Bar -->
+          <div class="ios-home-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+
+      <!-- WHISPER-QUIET SITE TAB SWITCHER -->
+      <nav class="closet-site-nav" aria-label="Site sections">
+        <a class="c-nav-tab" href="/">GIFs &amp; Stickers</a>
+        <a class="c-nav-tab" href="/ui">UI Kit</a>
+        <a class="c-nav-tab" href="/mizzle">Mizzle</a>
+        <a class="c-nav-tab" href="/harlow">Harlow</a>
+        <a class="c-nav-tab is-active" href="/closet" aria-current="page">Closet</a>
+        <a class="c-nav-tab" href="/energy">Energy</a>
+        <a class="c-nav-tab" href="/cache">Cache</a>
+      </nav>
+    </main>
+
+    <script src="/closet.js?v=1"></script>
+  </body>
+</html>

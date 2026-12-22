@@ -1,0 +1,12 @@
+{
+  "name": "pavilion-showcase",
+  "version": "1.0.0",
+  "description": "Futuristic floating glass pavilion image showcase",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

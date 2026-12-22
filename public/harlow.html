@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harlow Robotics — Series A Equity Simulator</title>
+    <meta
+      name="description"
+      content="Interactive glassmorphic Series A offer and cap table simulator for Harlow Robotics with volumetric amber lighting and real-time dilution modeling."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/harlow.css?v=1" />
+  </head>
+  <body>
+    <!-- PROCEDURAL VOLUMETRIC AMBER LIGHT RIBBON BACKDROP -->
+    <canvas id="lightCanvas" class="light-canvas" aria-hidden="true"></canvas>
+
+    <main class="harlow-stage">
+      <!-- MAIN GLASSMORPHIC SIMULATOR CARD -->
+      <section class="harlow-card" id="harlowCard" aria-label="Harlow Robotics Series A simulator">
+        <!-- Specular rim light & diagonal refraction overlays -->
+        <div class="card-refraction" aria-hidden="true"></div>
+        <div class="card-rim" aria-hidden="true"></div>
+
+        <!-- TOP BAR -->
+        <header class="card-topbar">
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#ffffff" />
+                <path
+                  d="M12 4.5C12.8 8.8 15.2 11.2 19.5 12C15.2 12.8 12.8 15.2 12 19.5C11.2 15.2 8.8 12.8 4.5 12C8.8 11.2 11.2 8.8 12 4.5Z"
+                  fill="#120905"
+                />
+              </svg>
+            </span>
+            <span class="brand-name">Harlow Robotics</span>
+            <span class="brand-sub">Series A, three offers</span>
+          </div>
+
+          <div class="unit-toggle" role="radiogroup" aria-label="Display unit">
+            <button class="unit-btn" id="unitShareBtn" type="button" data-unit="share" role="radio" aria-checked="false">
+              Share
+            </button>
+            <button class="unit-btn is-active" id="unitDollarsBtn" type="button" data-unit="dollars" role="radio" aria-checked="true">
+              Dollars
+            </button>
+          </div>
+        </header>
+
+        <!-- HEADLINE + OFFER CARDS -->
+        <div class="hero-row">
+          <div class="headline-block">
+            <h1 class="main-headline" id="mainHeadline">You and Owen keep 60%.</h1>
+            <p class="main-sub" id="mainSub">Together you own 80% today. This round sells 20% for $8M.</p>
+          </div>
+
+          <div class="offers-row" id="offersRow" role="radiogroup" aria-label="Series A offers">
+            <button class="offer-pill is-selected" type="button" data-offer="northgate" role="radio" aria-checked="true">
+              <span class="offer-icon icon-northgate" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 17C5 11.5 9.5 7 15 7H19V11H15C11.7 11 9 13.7 9 17H5Z" fill="#EA5823" />
+                  <path d="M11 17C11 14.8 12.8 13 15 13H19V17H11Z" fill="#EA5823" />
+                </svg>
+              </span>
+              <span class="offer-meta">
+                <strong class="offer-pct" id="offerPctNorthgate">60%</strong>
+                <span class="offer-name">Northgate</span>
+              </span>
+            </button>
+
+            <button class="offer-pill" type="button" data-offer="tidewater" role="radio" aria-checked="false">
+              <span class="offer-icon icon-tidewater" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 14.5C5.6 12.2 7.8 12.2 9.4 14.5C11 12.2 13.2 12.2 14.8 14.5C16.4 12.2 18.6 12.2 20 14.5"
+                    stroke="#ffffff"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M6 10.5C7.8 8.3 10.2 8.3 12 10.5C13.8 8.3 16.2 8.3 18 10.5"
+                    stroke="#ffffff"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    opacity="0.7"
+                  />
+                </svg>
+              </span>
+              <span class="offer-meta">
+                <strong class="offer-pct" id="offerPctTidewater">62.7%</strong>
+                <span class="offer-name">Tidewater</span>
+              </span>
+            </button>
+
+            <button class="offer-pill" type="button" data-offer="fulton" role="radio" aria-checked="false">
+              <span class="offer-icon icon-fulton" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4L21 19H3L12 4Z" fill="#ffffff" />
+                  <path d="M12 11L16 19H8L12 11Z" fill="#1b1c20" />
+                </svg>
+              </span>
+              <span class="offer-meta">
+                <strong class="offer-pct" id="offerPctFulton">56%</strong>
+                <span class="offer-name">Fulton</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE FLUTED GLASS OWNERSHIP STACKED BAR -->
+        <div class="equity-section">
+          <div class="equity-markers">
+            <div class="half-mark" id="halfMark">
+              <span>Half</span>
+              <span class="half-tick"></span>
+            </div>
+          </div>
+
+          <div class="equity-bar-wrap" id="equityBarWrap">
+            <div class="equity-track" id="equityTrack">
+              <div class="eq-seg seg-you" id="segYou"><span class="glass-flutes"></span></div>
+              <div class="eq-seg seg-owen" id="segOwen"><span class="glass-flutes"></span></div>
+              <div class="eq-seg seg-team" id="segTeam"><span class="glass-flutes"></span></div>
+              <div class="eq-seg seg-angels" id="segAngels"><span class="glass-flutes"></span></div>
+              <div class="eq-seg seg-investors" id="segInvestors"><span class="glass-flutes"></span></div>
+            </div>
+
+            <!-- Draggable Glowing White Divider Handle -->
+            <div
+              class="yours-handle"
+              id="yoursHandle"
+              role="slider"
+              tabindex="0"
+              aria-label="Drag to adjust founder ownership and raise size"
+              aria-valuemin="38"
+              aria-valuemax="74"
+              aria-valuenow="60"
+            >
+              <div class="yours-badge" id="yoursBadge">60% yours</div>
+              <div class="yours-beam"></div>
+            </div>
+          </div>
+
+          <!-- Stakeholder Readout Row (tracks segment positions dynamically) -->
+          <div class="stakeholders-row" id="stakeholdersRow">
+            <div class="sh-item sh-you" id="shYou">
+              <img class="sh-avatar" src="/assets/avatar-speaker.jpg" alt="You" />
+              <div class="sh-copy">
+                <strong class="sh-val" id="valYou">$13.8M</strong>
+                <span class="sh-label">You</span>
+              </div>
+            </div>
+
+            <div class="sh-item sh-owen" id="shOwen">
+              <img class="sh-avatar" src="/assets/avatar-dario.jpg" alt="Owen" />
+              <div class="sh-copy">
+                <strong class="sh-val" id="valOwen">$10.2M</strong>
+                <span class="sh-label">Owen</span>
+              </div>
+            </div>
+
+            <div class="sh-item sh-team" id="shTeam">
+              <div class="sh-copy">
+                <strong class="sh-val" id="valTeam">$5.6M</strong>
+                <span class="sh-label">Team</span>
+              </div>
+            </div>
+
+            <div class="sh-item sh-angels" id="shAngels">
+              <div class="sh-copy">
+                <strong class="sh-val" id="valAngels">$2.4M</strong>
+                <span class="sh-label">Angels</span>
+              </div>
+            </div>
+
+            <div class="sh-item sh-investors" id="shInvestors">
+              <div class="sh-copy sh-right">
+                <strong class="sh-val" id="valInvestors">$8M</strong>
+                <span class="sh-label">New investors</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM 3-COLUMN GLASS BENTO -->
+        <div class="controls-grid">
+          <!-- CARD 1: THE ROUND -->
+          <div class="sub-panel">
+            <div class="panel-title">The round</div>
+
+            <div class="raise-block">
+              <div class="raise-head">
+                <span class="field-label">You raise</span>
+                <strong class="raise-val" id="raiseVal">$8M</strong>
+              </div>
+              <div class="slider-shell" id="raiseSliderShell">
+                <div class="slider-track">
+                  <div class="slider-fill" id="raiseSliderFill"></div>
+                </div>
+                <input
+                  id="raiseSlider"
+                  class="raise-range"
+                  type="range"
+                  min="3"
+                  max="24"
+                  step="0.5"
+                  value="8"
+                  aria-label="You raise amount in millions"
+                />
+              </div>
+            </div>
+
+            <div class="val-block">
+              <div class="val-row">
+                <span class="field-label">Company value</span>
+                <div class="stepper">
+                  <button class="step-btn" id="valMinusBtn" type="button" aria-label="Decrease company value">&minus;</button>
+                  <strong class="step-val" id="companyValText">$32M</strong>
+                  <button class="step-btn" id="valPlusBtn" type="button" aria-label="Increase company value">+</button>
+                </div>
+              </div>
+              <div class="multiple-row">
+                <span class="stripe-badge" aria-hidden="true">S</span>
+                <span class="multiple-text" id="multipleText">16 times yearly sales of $2M</span>
+              </div>
+            </div>
+
+            <div class="pool-row">
+              <span class="field-label">For new hires</span>
+              <div class="pool-seg" id="poolSeg" role="radiogroup" aria-label="Option pool for new hires">
+                <button class="pool-btn" type="button" data-pool="0" role="radio" aria-checked="false">0%</button>
+                <button class="pool-btn is-active" type="button" data-pool="5" role="radio" aria-checked="true">5%</button>
+                <button class="pool-btn" type="button" data-pool="10" role="radio" aria-checked="false">10%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2: WHO IS PAYING -->
+          <div class="sub-panel">
+            <div class="panel-title">Who is paying</div>
+
+            <div class="investor-list">
+              <!-- Lead Investor -->
+              <div class="investor-row">
+                <div class="inv-left">
+                  <span class="inv-badge icon-northgate" id="leadIconWrap" aria-hidden="true"></span>
+                  <div class="inv-copy">
+                    <strong class="inv-name" id="leadName">Northgate</strong>
+                    <span class="inv-sub">Leads the round</span>
+                  </div>
+                </div>
+                <div class="inv-right">
+                  <strong class="inv-check" id="leadCheck">$5M</strong>
+                  <span class="lock-icon" title="Lead investor check adjusts automatically">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Alder Capital -->
+              <div class="investor-row" id="alderRow">
+                <div class="inv-left">
+                  <span class="inv-badge icon-alder" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 18V7L17 7M7 12.5H15M7 18H16" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div class="inv-copy">
+                    <strong class="inv-name">Alder Capital</strong>
+                    <span class="inv-sub">Joins them</span>
+                  </div>
+                </div>
+                <div class="inv-right">
+                  <strong class="inv-check" id="alderCheck">$2M</strong>
+                  <button
+                    class="glow-switch is-on"
+                    id="alderToggle"
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="Toggle Alder Capital $2M"
+                  >
+                    <span class="glow-thumb"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Grant Ellis -->
+              <div class="investor-row" id="grantRow">
+                <div class="inv-left">
+                  <img class="inv-avatar" src="/assets/avatar-f2.jpg" alt="Grant Ellis" />
+                  <div class="inv-copy">
+                    <strong class="inv-name">Grant Ellis</strong>
+                    <span class="inv-sub">Invested before</span>
+                  </div>
+                </div>
+                <div class="inv-right">
+                  <strong class="inv-check" id="grantCheck">$1M</strong>
+                  <button
+                    class="glow-switch is-on"
+                    id="grantToggle"
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="Toggle Grant Ellis $1M"
+                  >
+                    <span class="glow-thumb"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3: IF YOU SELL FOR -->
+          <div class="sub-panel exit-panel">
+            <div class="panel-title">If you sell for</div>
+
+            <div class="gauge-wrap" id="exitGaugeWrap" title="Click or drag arc to simulate exit valuation">
+              <svg class="gauge-svg" viewBox="0 0 240 132" aria-hidden="true">
+                <g id="gaugeTicks"></g>
+                <circle class="gauge-knob-glow" id="gaugeKnobGlow" cx="150" cy="40" r="11" />
+                <circle class="gauge-knob" id="gaugeKnob" cx="150" cy="40" r="6.5" />
+              </svg>
+              <div class="gauge-value" id="exitValText">$100M</div>
+            </div>
+
+            <div class="payout-grid">
+              <div class="payout-col">
+                <strong class="payout-val" id="payoutYou">$34.5M</strong>
+                <span class="payout-lbl">You get</span>
+              </div>
+              <div class="payout-col">
+                <strong class="payout-val" id="payoutOwen">$25.5M</strong>
+                <span class="payout-lbl">Owen gets</span>
+              </div>
+              <div class="payout-col payout-right">
+                <strong class="payout-val" id="payoutInv">$20M</strong>
+                <span class="payout-lbl">New investors</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER BAR -->
+        <footer class="card-footer">
+          <div class="slack-note">
+            <span class="slack-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="2" width="3.5" height="9" rx="1.75" fill="#36C5F0" />
+                <rect x="2" y="9.5" width="9" height="3.5" rx="1.75" fill="#E01E5A" />
+                <rect x="14.5" y="13" width="3.5" height="9" rx="1.75" fill="#ECB22E" />
+                <rect x="13" y="11" width="9" height="3.5" rx="1.75" fill="#2EB67D" />
+              </svg>
+            </span>
+            <span id="slackNoteText">Owen said yes to Northgate in Slack</span>
+          </div>
+
+          <div class="footer-actions">
+            <button class="btn-ghost" id="startOverBtn" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 9h10a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Start over
+            </button>
+            <button class="btn-send" id="sendOfferBtn" type="button">Send to Northgate</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- WHISPER-QUIET SITE TAB SWITCHER -->
+      <nav class="harlow-site-nav" aria-label="Site sections">
+        <a class="h-nav-tab" href="/">GIFs &amp; Stickers</a>
+        <a class="h-nav-tab" href="/ui">UI Kit</a>
+        <a class="h-nav-tab" href="/mizzle">Mizzle</a>
+        <a class="h-nav-tab is-active" href="/harlow" aria-current="page">Harlow</a>
+        <a class="h-nav-tab" href="/closet">Closet</a>
+        <a class="h-nav-tab" href="/energy">Energy</a>
+        <a class="h-nav-tab" href="/cache">Cache</a>
+      </nav>
+    </main>
+
+    <div class="harlow-toast" id="harlowToast" role="status" aria-live="polite"></div>
+
+    <script src="/harlow.js?v=1"></script>
+  </body>
+</html>

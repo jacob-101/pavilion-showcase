@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horizon Vault — Mobile UI Kit</title>
+    <meta
+      name="description"
+      content="14 handcrafted interactive mobile UI micro-components with smooth spring physics and live choreography."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/ui-kit.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <h1 class="sr-only">Interactive Mobile UI Components</h1>
+
+      <nav class="site-nav" aria-label="Site sections">
+        <a class="site-tab" href="/">GIFs &amp; Stickers</a>
+        <a class="site-tab is-active" href="/ui" aria-current="page">UI Kit</a>
+        <a class="site-tab" href="/mizzle">Mizzle</a>
+        <a class="site-tab" href="/harlow">Harlow</a>
+        <a class="site-tab" href="/closet">Closet</a>
+        <a class="site-tab" href="/energy">Energy</a>
+        <a class="site-tab" href="/cache">Cache</a>
+      </nav>
+
+      <div class="bento" id="bentoGrid">
+        <!-- 1. SMART THERMOSTAT -->
+        <section class="card card-thermostat" id="cardThermostat" aria-label="Living room thermostat">
+          <div class="thermo-title">Living room</div>
+
+          <div class="thermo-dial-wrap" id="thermoDialWrap" title="Click or drag dial to set temperature">
+            <svg class="thermo-svg" viewBox="0 0 200 200" aria-hidden="true">
+              <g id="thermoTicks"></g>
+            </svg>
+            <div class="thermo-readout" aria-live="polite">
+              <span class="thermo-digits" id="thermoDigits">
+                <span class="digit-slot" id="thermoDigitTens"><span>2</span></span>
+                <span class="digit-slot" id="thermoDigitOnes"><span>2</span></span>
+              </span>
+              <span class="thermo-deg">°</span>
+            </div>
+          </div>
+
+          <div class="thermo-controls">
+            <button class="circle-btn" id="thermoMinus" type="button" aria-label="Decrease temperature">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M2.5 7H11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+            <span class="thermo-mode" id="thermoMode">Heating</span>
+            <button class="circle-btn" id="thermoPlus" type="button" aria-label="Increase temperature">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. QUIET HOURS TOGGLE -->
+        <section class="card card-quiet" id="cardQuiet" aria-label="Quiet hours toggle">
+          <div class="quiet-text">
+            <div class="card-heading">Quiet hours</div>
+            <div class="swap-line quiet-sub" id="quietSub">
+              <span class="swap-item is-current">Off</span>
+              <span class="swap-item is-below">Until 07:00</span>
+            </div>
+          </div>
+          <button
+            class="ios-switch"
+            id="quietToggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Toggle quiet hours"
+          >
+            <span class="ios-thumb"></span>
+          </button>
+        </section>
+
+        <!-- 3. MONTHLY SAVINGS BAR CHART -->
+        <section class="card card-savings" id="cardSavings" aria-label="Monthly savings chart">
+          <div class="savings-header">
+            <div class="savings-amount" id="savingsAmount">$2,480</div>
+            <div class="savings-sub" id="savingsSub">Saved in October</div>
+          </div>
+          <div class="savings-bars" id="savingsBars" role="group" aria-label="Monthly savings bars"></div>
+        </section>
+
+        <!-- 4 & 5. LIKE + TIMER MINI CARDS -->
+        <div class="mini-pair">
+          <button class="card card-like" id="cardLike" type="button" aria-pressed="false" aria-label="Like counter">
+            <span class="heart-wrap" id="heartWrap">
+              <svg class="heart-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 20.4c-.3 0-.6-.1-.8-.3C6.1 15.8 3 12.7 3 8.9 3 6.1 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.1C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.1 21 8.9c0 3.8-3.1 6.9-8.2 11.2-.2.2-.5.3-.8.3z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="mini-num" id="likeCount">1,284</span>
+          </button>
+
+          <button class="card card-timer" id="cardTimer" type="button" aria-label="Countdown timer, click to pause or restart">
+            <span class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="ring-track" cx="16" cy="16" r="11" />
+                <circle class="ring-fill" id="timerRing" cx="16" cy="16" r="11" />
+              </svg>
+            </span>
+            <span class="mini-num" id="timerText">0:12</span>
+          </button>
+        </div>
+
+        <!-- 6. FOOD DELIVERY LIVE TRACKER (SPANS COL 2-3) -->
+        <section class="card card-delivery" id="cardDelivery" aria-label="Food delivery tracker">
+          <div class="delivery-top">
+            <div class="delivery-left">
+              <div class="ramen-avatar">
+                <img src="/assets/ramen.jpg" alt="Kogane Ramen bowl" />
+              </div>
+              <div class="delivery-copy">
+                <div class="delivery-status" id="deliveryStatus">In the kitchen</div>
+                <div class="delivery-restaurant">Kogane Ramen</div>
+              </div>
+            </div>
+            <div class="delivery-eta" id="deliveryEta">12 min</div>
+          </div>
+
+          <div class="delivery-progress" id="deliverySegments" role="group" aria-label="Delivery stages">
+            <button class="seg-track" type="button" data-stage="0" aria-label="Stage 1: In the kitchen">
+              <span class="seg-fill"></span>
+            </button>
+            <button class="seg-track" type="button" data-stage="1" aria-label="Stage 2: On the way">
+              <span class="seg-fill"></span>
+            </button>
+            <button class="seg-track" type="button" data-stage="2" aria-label="Stage 3: Around the corner">
+              <span class="seg-fill"></span>
+            </button>
+            <button class="seg-track" type="button" data-stage="3" aria-label="Stage 4: Delivered">
+              <span class="seg-fill"></span>
+            </button>
+          </div>
+
+          <div class="courier-strip">
+            <div class="courier-left">
+              <img class="avatar-img" src="/assets/avatar-dario.jpg" alt="Dario" />
+              <div>
+                <div class="courier-name">Dario</div>
+                <div class="courier-role">Your courier</div>
+              </div>
+            </div>
+            <div class="courier-actions">
+              <button class="icon-circle-white" id="courierChatBtn" type="button" aria-label="Message Dario">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button class="icon-circle-white" id="courierCallBtn" type="button" aria-label="Call Dario">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. ENAMEL KETTLE PRODUCT CARD (TALL, COL 2) -->
+        <section class="card card-product" id="cardProduct" aria-label="Enamel kettle product card">
+          <div class="product-stage">
+            <img class="kettle-img is-active" data-color="blue" src="/assets/kettle-blue.jpg" alt="Blue enamel kettle" />
+            <img class="kettle-img" data-color="yellow" src="/assets/kettle-yellow.jpg" alt="Yellow enamel kettle" />
+            <img class="kettle-img" data-color="red" src="/assets/kettle-red.jpg" alt="Red enamel kettle" />
+          </div>
+
+          <div class="product-info">
+            <div class="product-name">Enamel kettle</div>
+            <div class="product-price">$64</div>
+          </div>
+
+          <div class="product-footer">
+            <div class="swatches" id="kettleSwatches" role="radiogroup" aria-label="Kettle color">
+              <button
+                class="swatch is-selected"
+                type="button"
+                data-color="blue"
+                style="--swatch: #488cec"
+                aria-label="Blue"
+                aria-checked="true"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-color="yellow"
+                style="--swatch: #f4dc64"
+                aria-label="Yellow"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-color="red"
+                style="--swatch: #e85040"
+                aria-label="Red"
+                aria-checked="false"
+                role="radio"
+              ></button>
+            </div>
+
+            <button class="add-cart-btn" id="addCartBtn" type="button" aria-label="Add Enamel kettle to cart">
+              <svg class="icon-plus" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M3.5 8.5L6.5 11.4L12.6 4.8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 8. OTP VERIFICATION CODE (COL 2 BOTTOM) -->
+        <section class="card card-otp" id="cardOtp" aria-label="Verification code">
+          <div class="otp-head">
+            <div class="card-heading" id="otpTitle">Enter the code</div>
+            <div class="card-sub">Sent to &bull;&bull; 42</div>
+          </div>
+
+          <div class="otp-boxes" id="otpBoxes" role="group" aria-label="4-digit code">
+            <div class="otp-box is-active" data-idx="0"></div>
+            <div class="otp-box" data-idx="1"></div>
+            <div class="otp-box" data-idx="2"></div>
+            <div class="otp-box" data-idx="3"></div>
+          </div>
+
+          <input
+            id="otpHiddenInput"
+            class="otp-hidden-input"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            autocomplete="one-time-code"
+            aria-label="Enter 4-digit verification code"
+          />
+        </section>
+
+        <!-- 9. BILL SPLIT CARD (COL 3) -->
+        <section class="card card-split" id="cardSplit" aria-label="Split bill">
+          <div class="split-head">
+            <div class="split-total">$84.60</div>
+            <div class="card-sub">Dinner at Nilo</div>
+          </div>
+
+          <div class="split-avatars" id="splitAvatars">
+            <button class="split-avatar is-in" type="button" data-person="0" title="Maya (click to toggle)">
+              <img src="/assets/avatar-f1.jpg" alt="Maya" />
+            </button>
+            <button class="split-avatar is-in" type="button" data-person="1" title="Omar (click to toggle)">
+              <img src="/assets/avatar-f2.jpg" alt="Omar" />
+            </button>
+            <button class="split-avatar is-in" type="button" data-person="2" title="Clara (click to toggle)">
+              <img src="/assets/avatar-f3.jpg" alt="Clara" />
+            </button>
+            <button class="split-avatar is-fourth" id="splitFourthAvatar" type="button" data-person="3" title="Sofia (click to toggle)">
+              <img src="/assets/avatar-f4.jpg" alt="Sofia" />
+            </button>
+            <button class="split-add-btn" id="splitAddBtn" type="button" aria-label="Add 4th person to split">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <button class="split-cta" id="splitCta" type="button">
+            <span class="split-cta-text is-visible" id="splitCtaMain">Request $28.20 each</span>
+            <span class="split-cta-text" id="splitCtaDone">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3.2 8.4L6.4 11.4L12.8 4.8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Requested
+            </span>
+          </button>
+        </section>
+
+        <!-- 10. FILE TRANSFER PROGRESS (COL 3 LOWER) -->
+        <section class="card card-transfer" id="cardTransfer" aria-label="File transfer progress">
+          <div class="transfer-top">
+            <div class="transfer-pct" id="transferPct">4%</div>
+            <button class="circle-btn transfer-btn" id="transferBtn" type="button" aria-label="Pause or resume transfer">
+              <svg class="t-icon t-pause is-shown" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                <rect x="2.2" y="1.8" width="2.5" height="8.4" rx="1" />
+                <rect x="7.3" y="1.8" width="2.5" height="8.4" rx="1" />
+              </svg>
+              <svg class="t-icon t-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                <path d="M3.2 2.1L10 6L3.2 9.9V2.1Z" />
+              </svg>
+              <svg class="t-icon t-done" width="13" height="13" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M3.3 8.4L6.4 11.5L12.8 4.6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="transfer-bottom">
+            <div class="transfer-meta">
+              <span>Reel-cut.mov</span>
+              <span class="tabular" id="transferSize">1 of 28 MB</span>
+            </div>
+            <div class="transfer-track">
+              <div class="transfer-fill" id="transferFill" style="width: 4%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. VOICE / AUDIO MESSAGE PLAYER (SPANS COL 3-4 BOTTOM) -->
+        <section class="card card-audio" id="cardAudio" aria-label="Voice message player">
+          <button class="audio-play-btn" id="audioPlayBtn" type="button" aria-label="Play or pause voice note">
+            <svg class="a-icon a-pause is-shown" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+              <rect x="2.6" y="2.2" width="3" height="9.6" rx="1.1" />
+              <rect x="8.4" y="2.2" width="3" height="9.6" rx="1.1" />
+            </svg>
+            <svg class="a-icon a-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+              <path d="M4.1 2.4L11.4 7L4.1 11.6V2.4Z" />
+            </svg>
+          </button>
+
+          <div
+            class="waveform"
+            id="waveform"
+            role="slider"
+            tabindex="0"
+            aria-label="Audio progress"
+            aria-valuemin="0"
+            aria-valuemax="10"
+            aria-valuenow="0"
+          ></div>
+
+          <div class="audio-time" id="audioTime">0:00</div>
+
+          <img class="avatar-img audio-avatar" src="/assets/avatar-speaker.jpg" alt="Speaker" />
+        </section>
+
+        <!-- 12. STAR RATING CARD (TOP RIGHT, COL 4) -->
+        <section class="card card-rating" id="cardRating" aria-label="Stay rating">
+          <div class="card-heading" id="ratingTitle">How was your stay?</div>
+          <div class="stars-row" id="starsRow" role="radiogroup" aria-label="Rate 1 to 5 stars"></div>
+        </section>
+
+        <!-- 13. FLIGHT STATUS CARD (UPPER MID RIGHT, COL 4) -->
+        <section class="card card-flight" id="cardFlight" aria-label="Flight TP 562 status">
+          <div class="flight-head">
+            <span class="flight-code">TP 562</span>
+            <span class="flight-status">
+              <span class="status-dot"></span>
+              On time
+            </span>
+          </div>
+
+          <div class="flight-body" id="flightBody" title="Click to replay flight progress">
+            <div class="flight-rail">
+              <span class="rail-node rail-top"></span>
+              <span class="rail-line"></span>
+              <span class="rail-progress" id="flightTrail"></span>
+              <span class="rail-plane" id="flightPlane" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 21.5l1.6-6.2 5.4 1.6v-2l-5.4-3.3V6.3a1.6 1.6 0 0 0-3.2 0v5.3L5 14.9v2l5.4-1.6L12 21.5z"
+                  />
+                </svg>
+              </span>
+              <span class="rail-node rail-bot"></span>
+            </div>
+
+            <div class="flight-legs">
+              <div class="flight-leg">
+                <div class="flight-time">09:40</div>
+                <div class="flight-city">Lisbon</div>
+              </div>
+              <div class="flight-leg">
+                <div class="flight-time">14:05</div>
+                <div class="flight-city">Oslo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flight-footer">
+            <div class="flight-foot-cell">
+              <span class="foot-label">Gate</span>
+              <strong class="foot-val">B14</strong>
+            </div>
+            <div class="flight-foot-div"></div>
+            <div class="flight-foot-cell">
+              <span class="foot-label">Seat</span>
+              <strong class="foot-val">12A</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. LANGUAGE FLASHCARD (LOWER MID RIGHT, COL 4) -->
+        <section class="flashcard-scene" id="cardFlash" aria-label="Italian flashcard">
+          <div class="flashcard-inner" id="flashInner">
+            <div class="card flash-face flash-front" id="flashFront" role="button" tabindex="0" aria-label="Flip flashcard limone">
+              <img class="lemon-img" src="/assets/lemon.jpg" alt="Lemon" />
+              <div class="flash-word">limone</div>
+              <div class="flash-lang">Italian</div>
+            </div>
+
+            <div class="card flash-face flash-back">
+              <div class="flash-back-body">
+                <div class="flash-word">lemon</div>
+                <div class="flash-phrase">Un limone, grazie.</div>
+              </div>
+              <div class="flash-actions">
+                <button class="flash-btn flash-again" id="flashAgain" type="button">Again</button>
+                <button class="flash-btn flash-got" id="flashGot" type="button">Got it</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Whisper-quiet control bar below the canvas -->
+      <div class="demo-bar" aria-label="Showcase controls">
+        <button class="demo-pill is-on" id="demoModeBtn" type="button">
+          <span class="demo-dot"></span>
+          <span id="demoModeLabel">Live choreography</span>
+        </button>
+        <button class="demo-pill" id="demoResetBtn" type="button">Reset all</button>
+      </div>
+    </main>
+
+    <div class="micro-toast" id="microToast" role="status" aria-live="polite"></div>
+
+    <script src="/ui-kit.js"></script>
+  </body>
+</html>
