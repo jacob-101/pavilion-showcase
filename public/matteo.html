@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Matteo Motion Lab — @matteodotsui Animations | Horizon Pavilion</title>
+    <meta
+      name="description"
+      content="Interactive HTML/CSS/JS recreation of 7 signature micro-interactions by @matteodotsui: Solar Eclipse Liquid Glass Toggle, Hover-to-Peek Zip Archive, Tactile Rotary Thermostat, Pull to Correct, 3D Grocery Tote Checklist, Liquid Merge & Split Bubbles, and Elastic Upload Pill."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/matteo.css?v=1" />
+    <link rel="stylesheet" href="/matteo-extended.css?v=1" />
+  </head>
+  <body>
+    <div class="sr-only" id="liveAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Global SVG Filters (Gooey Metaballs for Liquid Message Bubbles) -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="liquidGooFilter" x="-30%" y="-40%" width="160%" height="180%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="8.5" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 21 -8.5"
+            result="goo"
+          />
+          <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#1E2532" flood-opacity="0.14" result="shadow" />
+          <feComposite in="goo" in2="shadow" operator="over" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="lab-shell">
+      <!-- TOP STUDIO HEADER -->
+      <header class="lab-header">
+        <div class="lab-brand">
+          <div class="lab-eyebrow">
+            <span class="creator-handle">@matteodotsui</span>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>32 Interactive Motion Studies</span>
+          </div>
+          <h1 class="lab-title">Matteo Motion Lab</h1>
+          <p class="lab-subtitle">
+            All 7 verified animations from @matteodotsui’s X timeline &amp; motion archives plus 25 companion viral X liquid-glass, tactile 3D, fluid canvas, and spring micro-interactions — 32 live interactive stages with zero placeholders.
+          </p>
+        </div>
+
+        <div class="lab-controls" role="toolbar" aria-label="Studio playback controls">
+          <button class="studio-btn" id="btnToggleAuto" type="button" title="Pause or resume idle showcase choreography">
+            <span class="btn-indicator is-live" id="autoDot" aria-hidden="true"></span>
+            <span id="autoLabel">Pause demos</span>
+          </button>
+          <button class="studio-btn" id="btnToggleSound" type="button" aria-pressed="false" title="Toggle subtle synthesized tactile sound effects">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path id="soundWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.35"></path>
+              <path id="soundWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.2"></path>
+            </svg>
+            <span id="soundLabel">Sound off</span>
+          </button>
+          <div class="view-segmented" role="radiogroup" aria-label="Layout view">
+            <button class="seg-btn is-active" id="btnViewGrid" type="button" role="radio" aria-checked="true">Grid</button>
+            <button class="seg-btn" id="btnViewFocus" type="button" role="radio" aria-checked="false">Spotlight</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="category-bar" id="categoryBar" role="toolbar" aria-label="Filter animations by category">
+        <button class="cat-btn is-active" type="button" data-cat="all">All <span class="cat-count">32</span></button>
+        <button class="cat-btn" type="button" data-cat="matteo">@matteodotsui Originals <span class="cat-count">7</span></button>
+        <button class="cat-btn" type="button" data-cat="liquid-glass">Liquid Glass <span class="cat-count">6</span></button>
+        <button class="cat-btn" type="button" data-cat="tactile-3d">Tactile &amp; 3D <span class="cat-count">7</span></button>
+        <button class="cat-btn" type="button" data-cat="fluid-canvas">Fluid &amp; Canvas <span class="cat-count">6</span></button>
+        <button class="cat-btn" type="button" data-cat="elastic">Elastic &amp; Spring <span class="cat-count">6</span></button>
+        <button class="cat-btn" type="button" data-cat="hardware">Hardware &amp; Precision <span class="cat-count">3</span></button>
+      </div>
+
+      <!-- QUICK JUMP PILLS -->
+      <nav class="exhibit-pills" id="exhibitPills" aria-label="Jump to animation">
+        <button class="exhibit-pill is-active" type="button" data-target="exhibit-eclipse">01 · Eclipse Toggle</button>
+        <button class="exhibit-pill" type="button" data-target="exhibit-zip">02 · Zip Archive</button>
+        <button class="exhibit-pill" type="button" data-target="exhibit-thermostat">03 · Rotary Thermostat</button>
+        <button class="exhibit-pill" type="button" data-target="exhibit-correct">04 · Pull to Correct</button>
+        <button class="exhibit-pill" type="button" data-target="exhibit-tote">05 · 3D Grocery Tote</button>
+        <button class="exhibit-pill" type="button" data-target="exhibit-bubbles">06 · Liquid Bubbles</button>
+        <button class="exhibit-pill" type="button" data-target="exhibit-upload">07 · Elastic Upload</button>
+      </nav>
+
+      <!-- MAIN EXHIBITS GRID -->
+      <main class="exhibits-grid" id="exhibitsGrid" data-view="grid">
+        <!-- =========================================================
+             01. MAGICAL DARK MODE TOGGLE (SOLAR ECLIPSE MORPH)
+             ========================================================= -->
+        <article class="exhibit-card exhibit-hero is-spotlight-active" id="exhibit-eclipse" data-exhibit="eclipse" data-category="matteo liquid-glass">
+          <div class="stage-frame stage-eclipse" id="eclipseStage">
+            <canvas class="eclipse-bg-canvas" id="eclipseBgCanvas" aria-hidden="true"></canvas>
+
+            <div class="eclipse-center">
+              <div class="eclipse-focus-ring">
+                <button
+                  class="eclipse-toggle-track"
+                  id="eclipseToggleBtn"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Solar eclipse dark mode toggle. Currently dark mode. Activate or swipe to trigger solar eclipse transition."
+                >
+                  <span class="eclipse-track-rim" aria-hidden="true"></span>
+
+                  <!-- Left inactive sun outline (visible in night) -->
+                  <span class="eclipse-slot-icon eclipse-slot-sun" id="eclipseSlotSun" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none">
+                      <circle cx="18" cy="18" r="5.6" stroke="currentColor" stroke-width="1.6" />
+                      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                        <line x1="18" y1="5.2" x2="18" y2="8.8" />
+                        <line x1="18" y1="27.2" x2="18" y2="30.8" />
+                        <line x1="5.2" y1="18" x2="8.8" y2="18" />
+                        <line x1="27.2" y1="18" x2="30.8" y2="18" />
+                        <line x1="8.95" y1="8.95" x2="11.5" y2="11.5" />
+                        <line x1="24.5" y1="24.5" x2="27.05" y2="27.05" />
+                        <line x1="27.05" y1="8.95" x2="24.5" y2="11.5" />
+                        <line x1="11.5" y1="24.5" x2="8.95" y2="27.05" />
+                      </g>
+                    </svg>
+                  </span>
+
+                  <!-- Right inactive moon outline (visible in day) -->
+                  <span class="eclipse-slot-icon eclipse-slot-moon" id="eclipseSlotMoon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none">
+                      <path
+                        d="M25.6 21.7A9.6 9.6 0 0 1 14.3 10.4a9.6 9.6 0 1 0 11.3 11.3Z"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+
+                  <!-- Thick Liquid Glass Squircle Lens Knob -->
+                  <span class="eclipse-knob" id="eclipseKnob" aria-hidden="true">
+                    <span class="eclipse-knob-rim-outer"></span>
+                    <span class="eclipse-knob-rim-inner"></span>
+                    <span class="eclipse-knob-glare"></span>
+                    <canvas class="eclipse-glyph-canvas" id="eclipseGlyphCanvas" width="180" height="180"></canvas>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Subtle bottom interaction hint & scrub control -->
+            <div class="stage-overlay-bar eclipse-overlay-bar">
+              <span class="stage-chip" id="eclipseStateLabel">Night · Click or swipe to trigger totality</span>
+              <label class="scrub-control" title="Scrub eclipse timeline manually">
+                <span>Scrub</span>
+                <input type="range" id="eclipseScrubber" min="0" max="1000" value="0" aria-label="Scrub solar eclipse transition" />
+              </label>
+            </div>
+          </div>
+
+          <footer class="exhibit-meta">
+            <div class="meta-main">
+              <div class="meta-title-row">
+                <span class="meta-index">01</span>
+                <h2 class="meta-title">Solar Eclipse Dark Mode Toggle</h2>
+                <span class="meta-tag">Liquid Glass · Canvas Shader</span>
+              </div>
+              <p class="meta-desc">
+                Brushed-satin dunes and a thick liquid-glass squircle lens. Tapping glides the knob to dead center for totality, closes the crescent into a glowing corona ring with a 1:30 diamond-ring flare, and blooms daylight radially across the scene.
+              </p>
+            </div>
+            <div class="meta-actions">
+              <button class="meta-btn" type="button" id="btnEclipseTrigger">Toggle eclipse</button>
+              <a class="meta-link" href="https://x.com/matteodotsui/status/2131776178218561556" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- =========================================================
+             02. HOVER-TO-PEEK ZIP ARCHIVE
+             ========================================================= -->
+        <article class="exhibit-card" id="exhibit-zip" data-exhibit="zip" data-category="matteo tactile-3d">
+          <div class="stage-frame stage-zip" id="zipStage">
+            <div class="zip-assembly" id="zipAssembly" tabindex="0" role="button" aria-expanded="false" aria-label="Archive.zip — hover or click to unzip and preview 9 archived files">
+              <!-- Radial Fanned Preview Cards (behind & emerging from zipper split) -->
+              <div class="zip-cards-layer" id="zipCardsLayer" aria-hidden="true">
+                <!-- 1. .mp3 Waveform (top-left) -->
+                <div class="zip-file-card card-mp3" data-file="ambient-loop.mp3 · 4.2 MB">
+                  <span class="zf-corner-label">.mp3</span>
+                  <div class="zf-waveform">
+                    <span style="height:26%"></span><span style="height:54%"></span><span style="height:82%"></span>
+                    <span style="height:40%"></span><span style="height:96%"></span><span style="height:68%"></span>
+                    <span style="height:88%"></span><span style="height:46%"></span><span style="height:74%"></span>
+                    <span style="height:34%"></span><span style="height:60%"></span><span style="height:28%"></span>
+                  </div>
+                </div>
+
+                <!-- 2. .md Editorial (upper-left-mid) -->
+                <div class="zip-file-card card-md" data-file="README.md · 18 KB">
+                  <div class="zf-md-top"><span class="zf-md-drop">M</span><div class="zf-md-lines"><i></i><i></i><i></i></div></div>
+                  <div class="zf-md-body"><i></i><i></i><i></i><i></i></div>
+                </div>
+
+                <!-- 3. .ics December Calendar (top-right-center) -->
+                <div class="zip-file-card card-ics" data-file="launch-day.ics · 4 KB">
+                  <span class="zf-ics-ext">.ics</span>
+                  <span class="zf-ics-month">December</span>
+                  <div class="zf-ics-grid">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                    <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                    <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                    <span>22</span><span>23</span><span class="is-today">24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                  </div>
+                </div>
+
+                <!-- 4. .mid Synth Piano Roll (top-right) -->
+                <div class="zip-file-card card-mid" data-file="chords.mid · 12 KB">
+                  <div class="zf-mid-roll">
+                    <i style="left:8%;top:18%;width:24%"></i>
+                    <i style="left:38%;top:36%;width:30%"></i>
+                    <i style="left:16%;top:56%;width:22%"></i>
+                    <i style="left:50%;top:72%;width:34%"></i>
+                    <i style="left:28%;top:12%;width:18%"></i>
+                  </div>
+                  <div class="zf-mid-keys"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+
+                <!-- 5. .dwg Architectural Blueprint (mid-right) -->
+                <div class="zip-file-card card-dwg" data-file="pavilion-plan.dwg · 8.6 MB">
+                  <span class="zf-dwg-ext">.dwg</span>
+                  <svg class="zf-dwg-svg" viewBox="0 0 80 64" fill="none">
+                    <rect x="6" y="8" width="68" height="48" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" />
+                    <line x1="34" y1="8" x2="34" y2="56" stroke="rgba(255,255,255,0.75)" stroke-width="1.1" />
+                    <line x1="34" y1="32" x2="74" y2="32" stroke="rgba(255,255,255,0.75)" stroke-width="1.1" />
+                    <path d="M18 56 A12 12 0 0 1 30 44" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="2 2" />
+                    <circle cx="54" cy="20" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1" />
+                    <rect x="44" y="39" width="22" height="10" stroke="rgba(255,255,255,0.65)" stroke-width="1" />
+                  </svg>
+                </div>
+
+                <!-- 6. .mov Eclipse Easter Egg (lower-right) -->
+                <div class="zip-file-card card-mov" data-file="eclipse-demo.mov · 24 MB">
+                  <span class="zf-mov-ext">.mov</span>
+                  <div class="zf-eclipse-mini"></div>
+                </div>
+
+                <!-- 7. .otf Typography Specimen (bottom-right) -->
+                <div class="zip-file-card card-otf" data-file="Satoshi-Bold.otf · 190 KB">
+                  <span class="zf-otf-ext">.otf</span>
+                  <span class="zf-otf-aa">Aa</span>
+                </div>
+
+                <!-- 8. .xlsx Chart (mid-left) -->
+                <div class="zip-file-card card-xlsx" data-file="metrics-q4.xlsx · 312 KB">
+                  <span class="zf-xlsx-ext">.xlsx</span>
+                  <div class="zf-xlsx-rows">
+                    <div class="zf-xrow"><span></span><i style="width:74%"></i></div>
+                    <div class="zf-xrow"><span></span><i style="width:46%"></i></div>
+                    <div class="zf-xrow"><span></span><i style="width:88%"></i></div>
+                    <div class="zf-xrow"><span></span><i style="width:62%"></i></div>
+                    <div class="zf-xrow"><span></span><i style="width:52%"></i></div>
+                  </div>
+                </div>
+
+                <!-- 9. Inner Depth Photo & Seal tiles peeking out of V-slot -->
+                <div class="zip-file-card card-photo" data-file="dune-render.png · 3.1 MB">
+                  <div class="zf-photo-art"></div>
+                </div>
+              </div>
+
+              <!-- Neo-Skeuomorphic Zip Pouch Body -->
+              <div class="zip-pouch">
+                <!-- Shaded dark interior cavity revealed when parted -->
+                <div class="zip-cavity" aria-hidden="true"></div>
+
+                <!-- Left & Right parting flaps -->
+                <div class="zip-flap zip-flap-left" id="zipFlapLeft" aria-hidden="true">
+                  <div class="zip-teeth-strip zip-teeth-left" id="zipTeethLeft"></div>
+                </div>
+                <div class="zip-flap zip-flap-right" id="zipFlapRight" aria-hidden="true">
+                  <div class="zip-teeth-strip zip-teeth-right" id="zipTeethRight"></div>
+                </div>
+
+                <!-- Lower solid white document face -->
+                <div class="zip-pouch-base">
+                  <span class="zip-badge-text">ZIP</span>
+                </div>
+
+                <!-- Sliding brushed-chrome zipper head & pull tab -->
+                <div class="zip-slider-head" id="zipSliderHead" aria-hidden="true">
+                  <div class="zip-slider-crown"></div>
+                  <div class="zip-pull-tab">
+                    <span class="zip-pull-hole"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="zip-caption">Archive.zip</div>
+            </div>
+
+            <div class="stage-overlay-bar stage-overlay-light">
+              <span class="stage-chip stage-chip-light" id="zipHoverReadout">Hover or tap Archive.zip to peek inside</span>
+            </div>
+          </div>
+
+          <footer class="exhibit-meta">
+            <div class="meta-main">
+              <div class="meta-title-row">
+                <span class="meta-index">02</span>
+                <h2 class="meta-title">Hover-to-Peek Zip Archive</h2>
+                <span class="meta-tag">Tactile 3D · Zipper Physics</span>
+              </div>
+              <p class="meta-desc">
+                Hovering glides the brushed-chrome pull downward, parting the pouch flaps into a V-pocket while 9 richly styled mini file cards (including an Eclipse .mov Easter egg) spring outward in a radial fan.
+              </p>
+            </div>
+            <div class="meta-actions">
+              <button class="meta-btn" type="button" id="btnZipToggle">Unzip / Close</button>
+              <a class="meta-link" href="https://x.com/matteodotsui/status/2136106609952834013" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- =========================================================
+             03. TACTILE ROTARY THERMOSTAT DIAL
+             ========================================================= -->
+        <article class="exhibit-card" id="exhibit-thermostat" data-exhibit="thermostat" data-category="matteo hardware">
+          <div class="stage-frame stage-thermostat" id="thermoStage">
+            <div
+              class="thermo-hardware"
+              id="thermoDial"
+              tabindex="0"
+              role="slider"
+              aria-label="Smart rotary thermostat dial. Drag circularly or use arrow keys to adjust temperature."
+              aria-valuemin="58"
+              aria-valuemax="82"
+              aria-valuenow="70"
+              aria-valuetext="70 degrees Fahrenheit"
+            >
+              <!-- HiDPI Canvas for Knurled Ring + OLED Ember / Dual-Tone Glow + Precision Ticks -->
+              <canvas class="thermo-canvas" id="thermoCanvas" width="680" height="680" aria-hidden="true"></canvas>
+
+              <!-- Crisp HTML OLED Temperature & Status Readout -->
+              <div class="thermo-face-text" aria-hidden="true">
+                <div class="thermo-temp-row">
+                  <span class="thermo-temp-num" id="thermoTempNum">70</span>
+                  <span class="thermo-temp-deg">°</span>
+                </div>
+                <div class="thermo-status" id="thermoStatus">8:30 · Schedule resumed</div>
+              </div>
+
+              <!-- Subtle top glass dome specular highlight -->
+              <div class="thermo-glass-sheen" aria-hidden="true"></div>
+            </div>
+
+            <div class="stage-overlay-bar">
+              <span class="stage-chip" id="thermoHint">Drag bezel or scroll · Auto-settles to dual-tone halo</span>
+              <div class="micro-steppers">
+                <button class="micro-step-btn" id="btnThermoDown" type="button" aria-label="Decrease temperature by 1 degree">−</button>
+                <button class="micro-step-btn" id="btnThermoUp" type="button" aria-label="Increase temperature by 1 degree">+</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="exhibit-meta">
+            <div class="meta-main">
+              <div class="meta-title-row">
+                <span class="meta-index">03</span>
+                <h2 class="meta-title">Tactile Rotary Thermostat</h2>
+                <span class="meta-tag">Hardware OLED · Radial Shader</span>
+              </div>
+              <p class="meta-desc">
+                Machined 120-tooth knurled gunmetal bezel wrapping a glossy recessed OLED face. Dragging rotates the outer teeth and ignites a dynamic ember/ice thermal bloom under the needle before settling into a dual-hemisphere schedule halo.
+              </p>
+            </div>
+            <div class="meta-actions">
+              <button class="meta-btn" type="button" id="btnThermoDemo">Heat to 74°</button>
+              <a class="meta-link" href="https://x.com/matteodotsui/status/2135785081189101875" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- =========================================================
+             04. PULL TO CORRECT (ELASTIC SPELLCHECK + IMESSAGE SEND)
+             ========================================================= -->
+        <article class="exhibit-card" id="exhibit-correct" data-exhibit="correct" data-category="matteo elastic">
+          <div class="stage-frame stage-correct" id="correctStage">
+            <!-- Sent Messages Thread Above Composer -->
+            <div class="correct-thread" id="correctThread" aria-live="polite"></div>
+
+            <!-- Elastic Deforming Pill Composer -->
+            <div class="correct-composer-wrap" id="correctComposerWrap">
+              <svg class="correct-pill-svg" id="correctPillSvg" viewBox="0 0 420 190" aria-hidden="true">
+                <defs>
+                  <filter id="pillShadow" x="-15%" y="-25%" width="130%" height="160%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#1A1D24" flood-opacity="0.09" />
+                  </filter>
+                  <linearGradient id="imsgBlueGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1E96FF" />
+                    <stop offset="100%" stop-color="#0071F3" />
+                  </linearGradient>
+                  <clipPath id="correctPillClip">
+                    <path id="correctClipPath" d="" />
+                  </clipPath>
+                </defs>
+
+                <!-- White elastic silicone pill body -->
+                <path id="correctPillBody" d="" fill="#FFFFFF" stroke="#E8E8E6" stroke-width="1.4" filter="url(#pillShadow)" />
+
+                <!-- Advancing iMessage circular blue flood clipped to the pill -->
+                <g clip-path="url(#correctPillClip)">
+                  <circle id="correctBlueWave" cx="358" cy="70" r="0" fill="url(#imsgBlueGrad)" />
+                </g>
+
+                <!-- Elastic red spellcheck bowstring -->
+                <path id="correctRedString" d="" fill="none" stroke="#FF2D20" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+
+              <!-- Base Dark Text Layer -->
+              <div class="correct-text-row" id="correctTextDark">
+                <span class="ct-prefix" id="ctPrefixDark">Watch&nbsp;</span>
+                <button
+                  class="ct-typo-handle"
+                  id="correctPullHandle"
+                  type="button"
+                  aria-label="Typo thsi. Drag downward or press Enter to elastic snap-correct to this."
+                >
+                  <span class="ct-chars" id="ctCharsDark"></span>
+                </button>
+                <span class="ct-suffix" id="ctSuffixDark">...</span>
+                <span class="ct-caret" id="ctCaret" aria-hidden="true"></span>
+              </div>
+
+              <!-- Inverted White Text Layer (revealed strictly inside advancing circular blue wavefront!) -->
+              <div class="correct-text-row correct-text-white" id="correctTextWhite" aria-hidden="true">
+                <span class="ct-prefix" id="ctPrefixWhite">Watch&nbsp;</span>
+                <span class="ct-typo-mirror" id="ctCharsWhite"></span>
+                <span class="ct-suffix" id="ctSuffixWhite">...</span>
+              </div>
+
+              <!-- Circular iMessage Send Button -->
+              <button class="correct-send-btn" id="correctSendBtn" type="button" aria-label="Send message">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="6 11 12 5 18 11"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="stage-overlay-bar stage-overlay-light">
+              <span class="stage-chip stage-chip-light" id="correctHint">Grab &amp; pull the red underline down to snap-correct, then hit ↑</span>
+            </div>
+          </div>
+
+          <footer class="exhibit-meta">
+            <div class="meta-main">
+              <div class="meta-title-row">
+                <span class="meta-index">04</span>
+                <h2 class="meta-title">Pull to Correct</h2>
+                <span class="meta-tag">Elastic SVG · Wavefront Wipe</span>
+              </div>
+              <p class="meta-desc">
+                Pulling the red spellcheck underline stretches both the pill border and the typo letters like an elastic bowstring. Release snaps the letters cleanly into place; hitting send sweeps an inverted white-on-blue wavefront across the text.
+              </p>
+            </div>
+            <div class="meta-actions">
+              <button class="meta-btn" type="button" id="btnCorrectAuto">Pull &amp; send</button>
+              <a class="meta-link" href="https://x.com/matteodotsui/status/2135040313953579075" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- =========================================================
+             05. SHOPPING LIST THAT PACKS A 3D CANVAS TOTE BAG
+             ========================================================= -->
+        <article class="exhibit-card" id="exhibit-tote" data-exhibit="tote" data-category="matteo tactile-3d">
+          <div class="stage-frame stage-tote" id="toteStage">
+            <!-- Soft botanical dappled light shadows -->
+            <div class="tote-dapple tote-dapple-tl" aria-hidden="true"></div>
+            <div class="tote-dapple tote-dapple-tr" aria-hidden="true"></div>
+
+            <div class="tote-scene">
+              <!-- Upper Floating Checklist Card / Morphing Pill -->
+              <div class="grocery-card" id="groceryCard" data-state="list">
+                <div class="grocery-header" id="groceryHeader">
+                  <span class="grocery-title">Groceries</span>
+                  <div class="grocery-progress-wrap">
+                    <span class="grocery-count" id="groceryCount">0/5</span>
+                    <svg class="grocery-ring" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle class="ring-track" cx="12" cy="12" r="9" />
+                      <circle class="ring-fill" id="groceryRingFill" cx="12" cy="12" r="9" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Compact Pill State (All packed / Unpack) -->
+                <button class="grocery-pill-btn" id="groceryPillBtn" type="button" aria-label="Unpack groceries from tote bag">
+                  <span class="gp-icon" id="gpIcon" aria-hidden="true">
+                    <svg class="gp-check" viewBox="0 0 18 18" fill="none">
+                      <circle cx="9" cy="9" r="8" fill="#1FA067" />
+                      <path d="M5.4 9.2L7.8 11.6L12.7 6.5" stroke="#FFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="gp-undo" viewBox="0 0 18 18" fill="none">
+                      <circle cx="9" cy="9" r="8" fill="#1FA067" />
+                      <path d="M6.4 7.6H10.4A2.5 2.5 0 1 1 10.4 12.6H8.2M6.4 7.6L8.2 5.8M6.4 7.6L8.2 9.4" stroke="#FFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="gp-label" id="gpLabel">All packed</span>
+                </button>
+
+                <!-- 5 Interactive Grocery Rows -->
+                <ul class="grocery-list" id="groceryList"></ul>
+              </div>
+
+              <!-- Layered 3D Semi-Sheer Canvas Tote Bag -->
+              <div class="tote-bag-wrap" id="toteBagWrap" aria-hidden="true">
+                <div class="tote-ground-shadow" id="toteGroundShadow"></div>
+
+                <!-- Layer 1: Rear handle + inner back wall -->
+                <svg class="tote-svg-back" viewBox="0 0 260 220" fill="none">
+                  <!-- Rear green handle -->
+                  <path d="M90 105 C92 58, 168 58, 170 105" stroke="#0C5636" stroke-width="9" stroke-linecap="round" />
+                  <!-- Inner bag shadow back wall -->
+                  <path d="M52 106 Q130 96 208 106 L196 184 Q130 198 64 184 Z" fill="#DCD8CE" stroke="#C8C3B8" stroke-width="1.5" />
+                  <ellipse cx="130" cy="107" rx="77" ry="11" fill="#CFCAC0" />
+                </svg>
+
+                <!-- Layer 2: Packed 3D Grocery Items (positioned physically inside tote!) -->
+                <div class="tote-items-chamber" id="toteItemsChamber"></div>
+
+                <!-- Layer 3: Semi-Sheer Woven Canvas Front Panel -->
+                <svg class="tote-svg-front" viewBox="0 0 260 220" fill="none">
+                  <defs>
+                    <linearGradient id="toteCanvasGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="rgba(250,248,243,0.72)" />
+                      <stop offset="50%" stop-color="rgba(239,236,227,0.52)" />
+                      <stop offset="100%" stop-color="rgba(222,218,208,0.78)" />
+                    </linearGradient>
+                    <pattern id="canvasWeave" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <path d="M0 3H6M3 0V6" stroke="rgba(120,112,98,0.09)" stroke-width="0.7" />
+                    </pattern>
+                  </defs>
+                  <!-- Translucent woven body so avocado & orange glow through -->
+                  <path d="M52 106 Q130 116 208 106 L196 185 Q130 200 64 185 Z" fill="url(#toteCanvasGrad)" />
+                  <path d="M52 106 Q130 116 208 106 L196 185 Q130 200 64 185 Z" fill="url(#canvasWeave)" />
+                  <!-- Thick canvas bottom gusset & piped side seams -->
+                  <path d="M52 106 Q130 116 208 106 L196 185 Q130 200 64 185 Z" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" />
+                  <path d="M64 185 Q130 200 196 185 L193 192 Q130 206 67 192 Z" fill="#DEDAD0" opacity="0.92" />
+                  <path d="M84 111 L88 189 M176 111 L172 189" stroke="rgba(165,158,144,0.34)" stroke-width="1.3" stroke-dasharray="3 2.5" />
+                  <!-- Top hem rim -->
+                  <path d="M52 106 Q130 116 208 106" stroke="#EFECE4" stroke-width="5" stroke-linecap="round" />
+                  <path d="M53 106 Q130 116 207 106" stroke="rgba(148,142,130,0.35)" stroke-width="1" />
+                </svg>
+
+                <!-- Layer 4: Front Dark Forest-Green Padded Handle (drapes cleanly in front of tall items!) -->
+                <svg class="tote-svg-handle-front" viewBox="0 0 260 220" fill="none">
+                  <defs>
+                    <linearGradient id="toteHandleGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1A8A58" />
+                      <stop offset="50%" stop-color="#0E6B42" />
+                      <stop offset="100%" stop-color="#0A4C2E" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    id="toteFrontHandlePath"
+                    d="M84 111 C86 42, 174 42, 176 111"
+                    stroke="url(#toteHandleGrad)"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    id="toteFrontHandleSheen"
+                    d="M87 110 C89 46, 171 46, 173 110"
+                    stroke="rgba(180,255,215,0.28)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="stage-overlay-bar stage-overlay-light">
+              <span class="stage-chip stage-chip-light" id="toteHint">Tick items to drop them into the woven tote</span>
+            </div>
+          </div>
+
+          <footer class="exhibit-meta">
+            <div class="meta-main">
+              <div class="meta-title-row">
+                <span class="meta-index">05</span>
+                <h2 class="meta-title">Grocery Tote Checklist</h2>
+                <span class="meta-tag">Layered 3D Tote · Card-to-Pill Morph</span>
+              </div>
+              <p class="meta-desc">
+                Ticking each grocery collapses its row and drops a shaded 3D object behind the tote’s semi-sheer woven mesh and green strap. Once full, the card morphs into “All packed” → “Unpack” and pops items back out in reverse.
+              </p>
+            </div>
+            <div class="meta-actions">
+              <button class="meta-btn" type="button" id="btnToteCycle">Pack / Unpack all</button>
+              <a class="meta-link" href="https://x.com/matteodotsui/status/2133597749191004357" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- =========================================================
+             06. LIQUID MERGE & SPLIT MESSAGE BUBBLES
+             ========================================================= -->
+        <article class="exhibit-card" id="exhibit-bubbles" data-exhibit="bubbles" data-category="matteo fluid-canvas">
+          <div class="stage-frame stage-bubbles" id="bubblesStage">
+            <div class="bubbles-arena" id="bubblesArena">
+              <!-- Sender Avatar & Unread Red Badge -->
+              <div class="sender-anchor" id="senderAnchor">
+                <div class="sender-avatar">
+                  <img src="/assets/avatar-f2.jpg" alt="Friend avatar" onerror="this.style.display='none'" />
+                  <span class="sender-fallback" aria-hidden="true">M</span>
+                </div>
+                <span class="unread-badge" id="unreadBadge" aria-live="polite">1</span>
+              </div>
+
+              <!-- Interactive Liquid Stage (Layer A: SVG Gooey Metaballs, Layer B: Crisp Text Overlay) -->
+              <button
+                class="bubbles-interactive-hit"
+                id="bubblesToggleBtn"
+                type="button"
+                aria-label="Message notification from friend. Click to burst merged sentence into separate liquid bubbles or merge them back."
+              >
+                <svg class="bubbles-goo-svg" id="bubblesGooSvg" viewBox="0 0 360 180" aria-hidden="true">
+                  <g filter="url(#liquidGooFilter)" id="bubblesGooGroup"></g>
+                </svg>
+
+                <!-- Crisp Non-Blurred Specular & Text Overlay Layer -->
+                <div class="bubbles-text-layer" id="bubblesTextLayer" aria-hidden="true"></div>
+              </button>
+            </div>
+
+            <div class="stage-overlay-bar stage-overlay-light">
+              <span class="stage-chip stage-chip-light" id="bubblesHint">Click bubble to burst into 7 liquid drops or melt back</span>
+            </div>
+          </div>
+
+          <footer class="exhibit-meta">
+            <div class="meta-main">
+              <div class="meta-title-row">
+                <span class="meta-index">06</span>
+                <h2 class="meta-title">Liquid Merge &amp; Split Bubbles</h2>
+                <span class="meta-tag">SVG Metaball Goo · Dual Layer</span>
+              </div>
+              <p class="meta-desc">
+                Rapid-fire one-word texts (“omg”, “ok”, “so”…) fuse through viscous SVG metaball bridges into one clean sentence while typography stays razor-sharp on a synced overlay. Tap to burst back into 7 floating drops.
+              </p>
+            </div>
+            <div class="meta-actions">
+              <button class="meta-btn" type="button" id="btnBubblesReplay">Replay flood</button>
+              <a class="meta-link" href="https://x.com/matteodotsui/status/2127423983351922744" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- =========================================================
+             07. ELASTIC "DROP FILE TO UPLOAD" PILL
+             ========================================================= -->
+        <article class="exhibit-card" id="exhibit-upload" data-exhibit="upload" data-category="matteo elastic">
+          <div class="stage-frame stage-upload" id="uploadStage">
+            <!-- Draggable Simulated PDF Card -->
+            <button
+              class="upload-file-card"
+              id="uploadFileCard"
+              type="button"
+              aria-label="Q3-report.pdf draggable file. Drag onto the upload pill below, or press Enter to upload."
+            >
+              <span class="uf-fold" aria-hidden="true"></span>
+              <span class="uf-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="uf-badge">PDF</span>
+            </button>
+
+            <!-- Floating Percentage Readout Tracking the Moving Bulge Crest -->
+            <div class="upload-pct-float" id="uploadPctFloat" aria-live="polite">0%</div>
+
+            <!-- Morphing Elastic Upload Capsule -->
+            <div class="upload-pill-wrap" id="uploadPillWrap" role="button" tabindex="0" aria-label="Drop file to upload pill. Drag Q3-report.pdf or a file from your device here, or click to upload.">
+              <svg class="upload-pill-svg" id="uploadPillSvg" viewBox="0 0 460 156" aria-hidden="true">
+                <defs>
+                  <filter id="uploadPillShadow" x="-15%" y="-30%" width="130%" height="170%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1C2026" flood-opacity="0.085" />
+                  </filter>
+                  <clipPath id="uploadInnerClip">
+                    <path id="uploadInnerClipPath" d="" />
+                  </clipPath>
+                </defs>
+
+                <!-- Outer white shell -->
+                <path id="uploadOuterPath" d="" fill="#FFFFFF" filter="url(#uploadPillShadow)" />
+
+                <!-- Inner pill compartments & progress wash -->
+                <g clip-path="url(#uploadInnerClip)">
+                  <rect id="uploadInnerBase" x="0" y="0" width="460" height="156" fill="#EBEAE6" />
+                  <!-- Left icon compartment divider (visible in idle & hover) -->
+                  <rect id="uploadDivider" x="150" y="20" width="5" height="116" fill="#FFFFFF" />
+                  <!-- Sweeping warm progress fill -->
+                  <rect id="uploadProgressFill" x="64" y="20" width="0" height="116" fill="#E3E1DB" opacity="0" />
+                  <!-- Swallowed mini PDF icon traveling left -> right inside the bulge! -->
+                  <g id="uploadSwallowedDoc" opacity="0" transform="translate(150, 78)">
+                    <rect x="-22" y="-27" width="44" height="54" rx="5" fill="#FFFFFF" stroke="#DCDAD3" stroke-width="1.2" />
+                    <path d="M12 -27 L22 -17 L12 -17 Z" fill="#EAE8E2" />
+                    <line x1="-14" y1="-12" x2="6" y2="-12" stroke="#D1CFC8" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="-14" y1="-4" x2="12" y2="-4" stroke="#D1CFC8" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="-14" y1="4" x2="2" y2="4" stroke="#D1CFC8" stroke-width="2.5" stroke-linecap="round" />
+                    <rect x="-15" y="10" width="24" height="11" rx="2.5" fill="#DC2626" opacity="0.72" />
+                    <text x="-3" y="18" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="700" font-family="Inter, sans-serif">PDF</text>
+                  </g>
+                </g>
+
+                <!-- Dashed emerald contour (tracks magnetic dome in hover/release state) -->
+                <path id="uploadDashedPath" d="" fill="none" stroke="#3FB57E" stroke-width="1.75" stroke-dasharray="5 4" opacity="0" />
+              </svg>
+
+              <!-- Crisp HTML Labels & Cloud Icon Inside Pill -->
+              <div class="upload-pill-content" id="uploadPillContent">
+                <span class="upload-cloud-ico" id="uploadCloudIco" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H19a4 4 0 0 0 .9-7.9A5.5 5.5 0 0 0 9.1 9.6 4.5 4.5 0 0 0 6 18.5h1.5" />
+                    <path d="M12 12v8" />
+                    <path d="m9 15 3-3 3 3" />
+                  </svg>
+                </span>
+                <span class="upload-check-ico" id="uploadCheckIco" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span class="upload-label-text" id="uploadLabelText">Drop file to upload</span>
+              </div>
+            </div>
+
+            <div class="stage-overlay-bar stage-overlay-light">
+              <span class="stage-chip stage-chip-light" id="uploadHint">Drag Q3-report.pdf over the pill (or drop any file from your device)</span>
+            </div>
+          </div>
+
+          <footer class="exhibit-meta">
+            <div class="meta-main">
+              <div class="meta-title-row">
+                <span class="meta-index">07</span>
+                <h2 class="meta-title">Elastic “Drop File to Upload” Pill</h2>
+                <span class="meta-tag">Magnetic Dome · Traveling Bulge</span>
+              </div>
+              <p class="meta-desc">
+                Dragging a PDF near the capsule magnetically extrudes a soft mint dome toward the cursor. Dropping swallows the file, rippling an organic top-and-bottom bulge left-to-right across the pill before snapping into “✓ Uploaded”.
+              </p>
+            </div>
+            <div class="meta-actions">
+              <button class="meta-btn" type="button" id="btnUploadDemo">Simulate drop</button>
+              <a class="meta-link" href="https://x.com/matteodotsui/status/2126360345434587350" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+            </div>
+          </footer>
+        </article>
+      </main>
+
+      <!-- WHISPER-QUIET BOTTOM SITE TAB SWITCHER -->
+      <footer class="lab-footer">
+        <nav class="matteo-site-nav" aria-label="Site sections">
+          <a class="mt-nav-tab" href="/">GIFs &amp; Stickers</a>
+          <a class="mt-nav-tab" href="/ui">UI Kit</a>
+          <a class="mt-nav-tab" href="/mizzle">Mizzle</a>
+          <a class="mt-nav-tab" href="/harlow">Harlow</a>
+          <a class="mt-nav-tab" href="/closet">Closet</a>
+          <a class="mt-nav-tab" href="/energy">Energy</a>
+          <a class="mt-nav-tab" href="/cache">Cache</a>
+          <a class="mt-nav-tab is-active" href="/matteo" aria-current="page">Matteo</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script src="/matteo.js?v=1"></script>
+    <script src="/matteo-pack-a.js?v=1"></script>
+    <script src="/matteo-pack-b.js?v=1"></script>
+  </body>
+</html>

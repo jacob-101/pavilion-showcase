@@ -38,7 +38,9 @@ const server = http.createServer((req, res) => {
                 ? '/energy.html'
                 : reqUrl === '/cache' || reqUrl === '/cache/'
                   ? '/cache.html'
-                  : reqUrl;
+                  : reqUrl === '/matteo' || reqUrl === '/matteo/'
+                    ? '/matteo.html'
+                    : reqUrl;
   const resolved = path.resolve(PUBLIC_DIR, '.' + filePath);
 
   // Prevent path traversal
